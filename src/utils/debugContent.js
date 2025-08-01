@@ -6,6 +6,7 @@ export const debugStoredContent = () => {
   const results = {
     localStorage: [],
     fileContent: [],
+    pdfContent: [],
     documents: []
   }
   
