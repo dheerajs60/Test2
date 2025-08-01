@@ -20,6 +20,7 @@ import contractService from '../services/contractService'
 import realIpfsService from '../services/realIpfsService'
 import bulletproofIPFS from '../services/bulletproofIPFS'
 import documentUploadHandler from '../services/documentUploadHandler'
+import pdfProcessingInterceptor from '../services/pdfProcessingInterceptor'
 import { copyToClipboard as safeCopyToClipboard, showToast, handleSuccess } from '../utils/productionFixes'
 
 const Upload = () => {
