@@ -384,9 +384,10 @@ const AIDocumentChat = () => {
                 />
                 <NeonButton
                   onClick={sendMessage}
-                  disabled={!selectedDocument || !message.trim() || isTyping}
+                  disabled={!selectedDocument || !message.trim() || isTyping || aiServiceStatus !== 'online'}
                   size="sm"
                   className="px-4"
+                  title={aiServiceStatus !== 'online' ? 'AI service is not available' : 'Send message'}
                 >
                   <PaperAirplaneIcon className="w-5 h-5" />
                 </NeonButton>
