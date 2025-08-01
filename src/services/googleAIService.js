@@ -640,8 +640,9 @@ The SECX tokenomics model creates sustainable value capture while incentivizing 
 
           // Check if this looks like actual file content
           if (this.isActualFileContent(responseText, fileName, contentType)) {
-            documentContent = responseText
-            console.log(`✅ Successfully retrieved actual file content (${documentContent.length} characters) from: ${ipfsUrl}`)
+            // Process the actual file content based on its type
+            documentContent = await this.processActualFileContent(responseText, fileName, contentType)
+            console.log(`✅ Successfully processed actual file content (${documentContent.length} characters) from: ${ipfsUrl}`)
             break
           } else {
             console.log(`⚠️ Content doesn't appear to be actual file (${responseText.length} chars): ${ipfsUrl}`)
