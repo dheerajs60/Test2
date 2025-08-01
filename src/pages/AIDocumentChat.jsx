@@ -19,6 +19,7 @@ import { useToast } from '../components/ui/Toast'
 import bulletproofIPFS from '../services/bulletproofIPFS'
 import { copyToClipboard as safeCopyToClipboard, showToast, handleSuccess } from '../utils/productionFixes'
 import googleAIService from '../services/googleAIService'
+import { debugStoredContent, checkSpecificDocument } from '../utils/debugContent'
 
 const AIDocumentChat = () => {
   const [selectedDocument, setSelectedDocument] = useState(null)
