@@ -91,6 +91,25 @@ const AIDocumentChat = () => {
     setIsTyping(true)
 
     try {
+      // Check if we have actual document content
+      if (!currentDocumentContent || currentDocumentContent.length < 50) {
+        console.warn('⚠️ No document content available, attempting to fetch...')
+
+        // Try to get content one more time
+        const content = await googleAIService.getDocumentContent(selectedDocument.ipfsHash, selectedDocument.fileName)
+        setCurrentDocumentContent(content)
+
+        if (!content || content.length < 50) {
+          throw new Error('Unable to retrieve document content for analysis')
+        }
+      }
+
+      // Log what we're analyzing
+      console.log('🤖 Analyzing document content:')
+      console.log(`📄 Document: ${selectedDocument.fileName}`)
+      console.log(`📊 Content Length: ${currentDocumentContent.length} characters`)
+      console.log(`❓ Question: ${currentMessage}`)
+
       // Generate AI response using real AI service
       const aiResponseText = await generateAIResponse(currentMessage, selectedDocument)
 
@@ -100,16 +119,31 @@ const AIDocumentChat = () => {
         sender: 'ai',
         timestamp: new Date().toLocaleTimeString(),
         document: selectedDocument.fileName,
-        ipfsHash: selectedDocument.ipfsHash
+        ipfsHash: selectedDocument.ipfsHash,
+        contentLength: currentDocumentContent.length
       }
 
       setMessages(prev => [...prev, aiResponse])
       toast.success('AI analysis complete!')
     } catch (error) {
-      console.error('Error in sendMessage:', error)
+      console.error('❌ Error in sendMessage:', error)
       const errorResponse = {
         id: Date.now() + 1,
-        text: `I apologize, but I'm experiencing technical difficulties analyzing your document "${selectedDocument.fileName}". Your document remains safely stored on IPFS, and you can try asking your question again in a moment.`,
+        text: `I encountered an issue analyzing "${selectedDocument.fileName}":
+
+${error.message}
+
+This might be due to:
+- Document content not fully loaded from IPFS
+- Network connectivity issues
+- File format compatibility
+
+Please try:
+1. Waiting a moment for the document to fully load (check the content preview)
+2. Re-selecting the document
+3. Ensuring the document is in a readable format
+
+Your document remains safely stored on IPFS. You can try your question again once the content is fully loaded.`,
         sender: 'ai',
         timestamp: new Date().toLocaleTimeString(),
         document: selectedDocument.fileName,
@@ -117,7 +151,7 @@ const AIDocumentChat = () => {
         isError: true
       }
       setMessages(prev => [...prev, errorResponse])
-      toast.error('AI service temporarily unavailable')
+      toast.error('Document content not available for analysis')
     } finally {
       setIsTyping(false)
     }
