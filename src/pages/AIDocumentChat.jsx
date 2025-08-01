@@ -55,38 +55,20 @@ const AIDocumentChat = () => {
     }
   }
 
-  const generateAIResponse = (userMessage, document) => {
-    // Mock AI responses based on document type and message content
-    const responses = {
-      whitepaper: [
-        "Based on the SecureX whitepaper, the platform uses a hybrid approach combining IPFS for decentralized storage with smart contracts for verification. The architecture ensures both security and scalability.",
-        "According to the whitepaper, SecureX implements zero-knowledge proofs to maintain privacy while ensuring document integrity. This allows for verification without revealing document contents.",
-        "The whitepaper outlines three key components: the storage layer (IPFS), the verification layer (smart contracts), and the access control layer (cryptographic permissions)."
-      ],
-      audit: [
-        "The audit report indicates that all critical vulnerabilities have been addressed. The smart contracts passed security analysis with no high-risk issues identified.",
-        "According to the audit findings, the access control mechanisms are properly implemented with role-based permissions and time-locked administrative functions.",
-        "The audit confirms that the IPFS integration follows best practices for content addressing and maintains immutable document references."
-      ],
-      documentation: [
-        "The technical documentation explains that documents are encrypted client-side before IPFS storage, ensuring only authorized users can decrypt the content.",
-        "Based on the documentation, the system supports multiple file formats and implements content verification through cryptographic hashing.",
-        "The documentation details the API endpoints for document management, including upload, retrieval, and permission management functions."
-      ],
-      roadmap: [
-        "The 2024 roadmap indicates several upcoming features including advanced AI document analysis, cross-chain compatibility, and enhanced privacy features.",
-        "According to the roadmap, Q2 2024 will focus on implementing advanced search capabilities and document relationship mapping.",
-        "The roadmap shows plans for integrating with additional blockchain networks and expanding IPFS gateway options for improved reliability."
-      ]
+  const generateAIResponse = async (userMessage, document) => {
+    try {
+      // Retrieve document content from IPFS
+      const documentContent = await googleAIService.getDocumentContent(document.ipfsHash, document.fileName)
+
+      // Generate AI response using Google's Gemini API
+      const aiResponse = await googleAIService.generateResponse(userMessage, documentContent, document.fileName)
+
+      return aiResponse
+    } catch (error) {
+      console.error('Error generating AI response:', error)
+      // Return a fallback response if AI service fails
+      return `I'm experiencing some technical difficulties analyzing "${document.fileName}" right now. However, I can tell you that your document is securely stored on IPFS with hash ${document.ipfsHash.slice(0, 20)}... and is protected by SecureX's advanced security measures including cryptographic verification and decentralized storage.`
     }
-
-    let responseCategory = 'whitepaper'
-    if (document.fileName.toLowerCase().includes('audit')) responseCategory = 'audit'
-    else if (document.fileName.toLowerCase().includes('documentation')) responseCategory = 'documentation'
-    else if (document.fileName.toLowerCase().includes('roadmap')) responseCategory = 'roadmap'
-
-    const categoryResponses = responses[responseCategory]
-    return categoryResponses[Math.floor(Math.random() * categoryResponses.length)]
   }
 
   const sendMessage = async () => {
