@@ -263,8 +263,12 @@ const AIDocumentChat = () => {
                 <div>
                   <h3 className="text-white font-semibold">SecureX AI Assistant</h3>
                   <p className="text-gray-400 text-sm">
-                    {selectedDocument ? `Analyzing: ${selectedDocument.fileName}` : 'Select a document to start'}
+                    {selectedDocument
+                      ? `Real-time analysis: ${selectedDocument.fileName}`
+                      : 'Select a document for AI analysis'
+                    }
                   </p>
+                  <p className="text-xs text-neon-green">Powered by Google Gemini AI</p>
                 </div>
               </div>
               {messages.length > 0 && (
