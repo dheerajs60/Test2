@@ -24,11 +24,15 @@ export const DocumentProvider = ({ children }) => {
         setDocuments(Array.isArray(parsed) ? parsed : [])
         console.log('📄 Loaded', parsed.length, 'documents from storage')
       } else {
-        console.log('📄 No existing documents found - starting fresh')
+        console.log('📄 No existing documents found - initializing demo data')
+        const demoDocuments = initializeDemoData()
+        setDocuments(demoDocuments)
       }
     } catch (error) {
       console.error('Error loading documents from localStorage:', error)
-      setDocuments([])
+      // Initialize demo data as fallback
+      const demoDocuments = initializeDemoData()
+      setDocuments(demoDocuments)
     }
   }, [])
 
