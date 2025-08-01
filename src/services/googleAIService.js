@@ -657,15 +657,12 @@ The SECX tokenomics model creates sustainable value capture while incentivizing 
       }
 
       if (!documentContent) {
-        // If we couldn't fetch from any gateway, try demo content as last resort
-        console.log('🎯 All gateways failed, checking for demo content')
-        const demoContent = this.getDemoContent(ipfsHash, fileName)
-        if (demoContent) {
-          console.log('📝 Using demo content as fallback for:', fileName)
-          documentContent = demoContent.trim()
-        } else {
-          throw new Error(`Failed to fetch document from all IPFS gateways. Last error: ${fetchError?.message}`)
-        }
+        // No fallback to demo content - force real file access only
+        console.log('❌ Failed to retrieve actual file content from all sources')
+        console.log('Available IPFS URLs tried:', ipfsUrls.length)
+        console.log('File:', fileName, 'Hash:', ipfsHash)
+
+        throw new Error(`Could not retrieve actual file content. This indicates the file may not be properly uploaded to IPFS or is not accessible through the gateways. Please try re-uploading the document.`)
       }
 
       // Cache the content
