@@ -362,7 +362,7 @@ The SecureX smart contract system demonstrates excellent security practices and 
 - 📋 Arbitrum support
 - 📋 Layer 2 scaling solutions
 - 📋 Cross-chain document portability
-- 📋 Performance optimizations
+- ��� Performance optimizations
 
 ## Q4 2024 - Enterprise & Mobile
 ### October - December
@@ -857,7 +857,16 @@ Please provide a detailed, content-specific answer:`
     try {
       console.log('🔍 Searching for actual stored content for:', fileName, 'Hash:', ipfsHash)
 
-      // Method 1: Check document upload handler
+      // Method 1: Check for PDF extracted content first (highest priority)
+      if (fileName.toLowerCase().endsWith('.pdf')) {
+        const pdfContent = pdfProcessingInterceptor.getProcessedContent(ipfsHash)
+        if (pdfContent && pdfContent.extractedText) {
+          console.log('✅ Found PDF extracted content:', pdfContent.extractedText.length, 'chars')
+          return pdfContent.extractedText
+        }
+      }
+
+      // Method 2: Check document upload handler
       const storedContent = documentUploadHandler.getStoredContent(ipfsHash, fileName)
       if (storedContent && storedContent.content) {
         console.log('✅ Found stored content via upload handler:', storedContent.content.length, 'chars')
