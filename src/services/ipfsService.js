@@ -105,15 +105,79 @@ class IPFSService {
     }
   }
 
-  // Get IPFS URL for a hash
-  getIPFSUrl(hash, gatewayIndex = 0) {
+  // Get IPFS URL for a hash with file-specific access
+  getIPFSUrl(hash, gatewayIndex = 0, fileName = null) {
     const gateway = IPFS_CONFIG.gateways[gatewayIndex] || this.defaultGateway
+
+    // If we have a filename, try both direct access and directory access
+    if (fileName) {
+      // Try direct file access first (most common case)
+      return `${gateway}/${hash}`
+    }
+
     return `${gateway}/${hash}`
   }
 
-  // Get multiple gateway URLs for redundancy
-  getIPFSUrls(hash) {
-    return IPFS_CONFIG.gateways.map(gateway => `${gateway}/${hash}`)
+  // Get multiple gateway URLs with file-specific access patterns
+  getIPFSUrls(hash, fileName = null) {
+    const urls = []
+
+    IPFS_CONFIG.gateways.forEach(gateway => {
+      // Primary: Direct hash access (most common)
+      urls.push(`${gateway}/${hash}`)
+
+      // Secondary: If filename provided, try file-specific patterns
+      if (fileName) {
+        // Try common directory patterns that IPFS uploads might create
+        urls.push(`${gateway}/${hash}/${fileName}`)
+        urls.push(`${gateway}/${hash}/file`)
+        urls.push(`${gateway}/${hash}/content`)
+
+        // Try with URL encoding for special characters
+        const encodedFileName = encodeURIComponent(fileName)
+        if (encodedFileName !== fileName) {
+          urls.push(`${gateway}/${hash}/${encodedFileName}`)
+        }
+      }
+    })
+
+    return urls
+  }
+
+  // Get file-specific URLs for document content access
+  getDocumentContentUrls(hash, fileName) {
+    const urls = []
+
+    IPFS_CONFIG.gateways.forEach(gateway => {
+      // Strategy 1: Direct hash access (file is the hash content)
+      urls.push(`${gateway}/${hash}`)
+
+      // Strategy 2: Hash points to directory containing the file
+      if (fileName) {
+        urls.push(`${gateway}/${hash}/${fileName}`)
+
+        // Strategy 3: Common directory structures
+        urls.push(`${gateway}/${hash}/file`)
+        urls.push(`${gateway}/${hash}/content`)
+        urls.push(`${gateway}/${hash}/data`)
+
+        // Strategy 4: Try with different file extensions if needed
+        const baseName = fileName.split('.')[0]
+        const extension = fileName.split('.').pop()
+        if (baseName && extension) {
+          urls.push(`${gateway}/${hash}/${baseName}`)
+          urls.push(`${gateway}/${hash}/document.${extension}`)
+        }
+      }
+
+      // Strategy 5: Try raw access (bypasses HTML rendering)
+      urls.push(`${gateway}/${hash}?raw=true`)
+      if (fileName) {
+        urls.push(`${gateway}/${hash}/${fileName}?raw=true`)
+      }
+    })
+
+    return urls
   }
 
   // Download file from IPFS
