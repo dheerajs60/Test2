@@ -507,7 +507,10 @@ const Upload = () => {
                             <div className="mt-2">
                               <div className="flex items-center justify-between text-xs text-gray-400 mb-1">
                                 <span>
-                                  {(uploadProgress[fileObj.id] || 0) < 70 ? 'Uploading to IPFS...' : 'Uploading to blockchain...'}
+                                  {(uploadProgress[fileObj.id] || 0) < 60 ? 'Uploading to IPFS...'
+                                   : (uploadProgress[fileObj.id] || 0) < 80 ? (fileObj.file.type === 'application/pdf' ? 'Extracting PDF text...' : 'Processing file...')
+                                   : (uploadProgress[fileObj.id] || 0) < 90 ? 'Storing content...'
+                                   : 'Finalizing upload...'}
                                 </span>
                                 <span>{uploadProgress[fileObj.id] || 0}%</span>
                               </div>
