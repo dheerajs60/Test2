@@ -82,24 +82,41 @@ const AIDocumentChat = () => {
     }
 
     setMessages(prev => [...prev, userMessage])
+    const currentMessage = message
     setMessage('')
     setIsTyping(true)
 
-    // Simulate AI processing delay
-    await new Promise(resolve => setTimeout(resolve, 1500 + Math.random() * 1000))
+    try {
+      // Generate AI response using real AI service
+      const aiResponseText = await generateAIResponse(currentMessage, selectedDocument)
 
-    const aiResponse = {
-      id: Date.now() + 1,
-      text: generateAIResponse(message, selectedDocument),
-      sender: 'ai',
-      timestamp: new Date().toLocaleTimeString(),
-      document: selectedDocument.fileName,
-      ipfsHash: selectedDocument.ipfsHash
+      const aiResponse = {
+        id: Date.now() + 1,
+        text: aiResponseText,
+        sender: 'ai',
+        timestamp: new Date().toLocaleTimeString(),
+        document: selectedDocument.fileName,
+        ipfsHash: selectedDocument.ipfsHash
+      }
+
+      setMessages(prev => [...prev, aiResponse])
+      toast.success('AI analysis complete!')
+    } catch (error) {
+      console.error('Error in sendMessage:', error)
+      const errorResponse = {
+        id: Date.now() + 1,
+        text: `I apologize, but I'm experiencing technical difficulties analyzing your document "${selectedDocument.fileName}". Your document remains safely stored on IPFS, and you can try asking your question again in a moment.`,
+        sender: 'ai',
+        timestamp: new Date().toLocaleTimeString(),
+        document: selectedDocument.fileName,
+        ipfsHash: selectedDocument.ipfsHash,
+        isError: true
+      }
+      setMessages(prev => [...prev, errorResponse])
+      toast.error('AI service temporarily unavailable')
+    } finally {
+      setIsTyping(false)
     }
-
-    setMessages(prev => [...prev, aiResponse])
-    setIsTyping(false)
-    toast.success('AI analysis complete!')
   }
 
   const clearChat = () => {
