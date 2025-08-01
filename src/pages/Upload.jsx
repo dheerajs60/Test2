@@ -19,6 +19,7 @@ import { useToast } from '../components/ui/Toast'
 import contractService from '../services/contractService'
 import realIpfsService from '../services/realIpfsService'
 import bulletproofIPFS from '../services/bulletproofIPFS'
+import documentUploadHandler from '../services/documentUploadHandler'
 import { copyToClipboard as safeCopyToClipboard, showToast, handleSuccess } from '../utils/productionFixes'
 
 const Upload = () => {
