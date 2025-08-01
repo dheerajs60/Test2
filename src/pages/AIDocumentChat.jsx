@@ -305,13 +305,17 @@ const AIDocumentChat = () => {
                       max-w-xs lg:max-w-2xl px-4 py-3 rounded-2xl
                       ${msg.sender === 'user'
                         ? 'bg-neon-green text-gray-900'
+                        : msg.isError
+                        ? 'bg-red-500/20 text-white border border-red-500/30'
                         : 'bg-white/10 text-white border border-white/20'
                       }
                     `}>
                       {msg.sender === 'ai' && (
                         <div className="flex items-center space-x-2 mb-2">
-                          <SparklesIcon className="w-4 h-4 text-neon-green" />
-                          <span className="text-xs text-gray-400">AI Analysis</span>
+                          <SparklesIcon className={`w-4 h-4 ${msg.isError ? 'text-red-400' : 'text-neon-green'}`} />
+                          <span className="text-xs text-gray-400">
+                            {msg.isError ? 'AI Error' : 'Google Gemini AI'}
+                          </span>
                           {msg.document && (
                             <span className="text-xs text-neon-green">• {msg.document}</span>
                           )}
