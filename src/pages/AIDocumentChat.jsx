@@ -442,7 +442,10 @@ Your document remains safely stored on IPFS. You can try your question again onc
 
               {selectedDocument && (
                 <p className="text-xs text-gray-400 mt-2">
-                  🚀 Real-time AI will analyze the content of "{selectedDocument.fileName}" from IPFS to provide detailed answers
+                  {currentDocumentContent && currentDocumentContent.length > 50 && !currentDocumentContent.includes('❌')
+                    ? `✅ Ready for AI analysis: "${selectedDocument.fileName}" (${currentDocumentContent.length} characters loaded)`
+                    : `⏳ Loading content from "${selectedDocument.fileName}" - please wait for full document analysis...`
+                  }
                 </p>
               )}
             </div>
