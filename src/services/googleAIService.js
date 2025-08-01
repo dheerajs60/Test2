@@ -678,22 +678,38 @@ However, I can still help with general questions about document management and S
   }
 
   buildPrompt(userMessage, documentContent, documentName) {
-    return `You are SecureX AI Assistant, an expert in document security, blockchain technology, and IPFS storage. You are analyzing a document titled "${documentName}" that is securely stored on IPFS.
+    const contentLength = documentContent?.length || 0
+    const isFullContent = contentLength > 100 && !documentContent.includes('❌') && !documentContent.includes('This file type')
 
-DOCUMENT CONTENT:
+    return `You are SecureX AI Assistant, an expert in document analysis, blockchain technology, and IPFS storage. You are analyzing a document titled "${documentName}" that is securely stored on IPFS.
+
+DOCUMENT ANALYSIS STATUS:
+- Document: ${documentName}
+- Content Length: ${contentLength} characters
+- Full Content Available: ${isFullContent ? 'YES - Complete document content loaded' : 'NO - Limited or metadata only'}
+
+COMPLETE DOCUMENT CONTENT:
 ${documentContent}
 
 USER QUESTION: ${userMessage}
 
-Instructions:
-- Provide detailed, accurate answers based on the document content
-- If the question relates to content not in the document, clearly state this
-- Focus on security, privacy, and blockchain aspects when relevant
-- Be helpful and informative while maintaining professional tone
-- If discussing technical concepts, explain them clearly
-- Always relate answers back to the SecureX platform's security benefits when appropriate
+CRITICAL INSTRUCTIONS:
+- You MUST base your answer EXCLUSIVELY on the actual document content provided above
+- If the document content is incomplete or not available, explicitly state this limitation
+- DO NOT make assumptions about content that is not provided
+- If asked about specific details, quote directly from the document content
+- If the question cannot be answered from the provided content, clearly explain why
+- Provide specific references to sections, paragraphs, or data points from the document
+- When analyzing data, use exact figures and information from the document content
 
-Please provide a comprehensive answer to the user's question:`
+RESPONSE REQUIREMENTS:
+- Start by confirming what specific content you're analyzing
+- Provide direct quotes or references to support your answers
+- If content is missing or incomplete, suggest re-uploading the document
+- Focus on factual analysis rather than general knowledge
+- Be transparent about limitations in the available content
+
+Please provide a detailed, content-specific answer:`
   }
 
   generateFallbackResponse(userMessage, documentName, errorMessage) {
