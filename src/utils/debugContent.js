@@ -26,6 +26,17 @@ export const debugStoredContent = () => {
             fileName: parsed.fileName,
             contentPreview: parsed.content?.substring(0, 200) + '...'
           })
+        } else if (key.startsWith('pdf_content_')) {
+          results.pdfContent.push({
+            key,
+            success: !!parsed.success,
+            hasExtractedText: !!parsed.extractedText,
+            contentLength: parsed.extractedText?.length || 0,
+            fileName: parsed.fileName,
+            totalPages: parsed.metadata?.totalPages,
+            extractedPages: parsed.metadata?.extractedPages,
+            contentPreview: parsed.extractedText?.substring(0, 200) + '...'
+          })
         } else if (key.startsWith('ipfs_')) {
           results.localStorage.push({
             key,
