@@ -857,22 +857,22 @@ Please provide a detailed, content-specific answer:`
         return storedContent.content
       }
 
-      // Check bulletproof IPFS local storage
-      const storedData = localStorage.getItem(`ipfs_${ipfsHash}`)
-      if (storedData) {
-        const parsed = JSON.parse(storedData)
-        console.log('📦 Found stored metadata for:', fileName)
-
-        // Generate realistic content based on file type and name
-        return this.generateContentFromMetadata(parsed, fileName)
+      // Check if we have actual file content stored with a different storage key pattern
+      const alternativeKey = `file_content_${ipfsHash}`
+      const alternativeContent = localStorage.getItem(alternativeKey)
+      if (alternativeContent) {
+        try {
+          const parsed = JSON.parse(alternativeContent)
+          if (parsed.content) {
+            console.log('📦 Found actual file content with alternative key for:', fileName)
+            return parsed.content
+          }
+        } catch (e) {
+          console.warn('Error parsing alternative content:', e)
+        }
       }
 
-      // Check if file was uploaded in current session
-      const sessionFiles = this.getSessionUploadedFiles()
-      const matchingFile = sessionFiles.find(f => f.ipfsHash === ipfsHash)
-      if (matchingFile) {
-        return this.generateContentFromMetadata(matchingFile, fileName)
-      }
+      console.log('❌ No actual file content found in local storage for:', fileName, 'Hash:', ipfsHash)
 
       return null
     } catch (error) {
