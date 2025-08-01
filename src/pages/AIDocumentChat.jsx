@@ -293,9 +293,11 @@ const AIDocumentChat = () => {
                     <div className="mt-4 space-y-2 text-sm text-gray-500">
                       <p>Try asking:</p>
                       <div className="space-y-1">
-                        <p>"What is the main purpose of this document?"</p>
-                        <p>"Summarize the key findings"</p>
-                        <p>"What are the security implications?"</p>
+                        <p>"What is the main content of this document?"</p>
+                        <p>"Summarize the key points and findings"</p>
+                        <p>"What are the security and privacy implications?"</p>
+                        <p>"How does this relate to blockchain technology?"</p>
+                        <p>"Extract the most important information"</p>
                       </div>
                     </div>
                   )}
