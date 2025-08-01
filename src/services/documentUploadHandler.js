@@ -73,66 +73,56 @@ class DocumentUploadHandler {
           }
           
         case 'pdf':
-          // PDF files - extract actual content using multiple methods
+          // PDF files - use PDF.js for proper text extraction
           try {
-            console.log('📄 Attempting to extract actual content from PDF:', file.name)
+            console.log('📄 Extracting actual text content from PDF using PDF.js:', file.name)
 
-            // Method 1: Try to read as text (works for text-based PDFs)
-            const arrayBuffer = await file.arrayBuffer()
-            const text = new TextDecoder().decode(arrayBuffer)
+            // Use PDF.js to extract actual text content
+            const extractionResult = await pdfTextExtractor.extractTextFromPDF(file)
 
-            // Look for readable text content in the PDF
-            const textMatches = text.match(/\w+[\w\s\.,!?;:'"()-]{20,}/g)
-            if (textMatches && textMatches.length > 5) {
-              const extractedText = textMatches.join(' ').substring(0, 5000) // Limit to 5000 chars
-              console.log('✅ Extracted readable text from PDF:', extractedText.length, 'characters')
+            if (extractionResult.success && extractionResult.extractedText.length > 100) {
+              console.log('✅ Successfully extracted PDF text:', extractionResult.totalCharacters, 'characters from', extractionResult.extractedPages, 'pages')
+
               return `PDF Document: ${file.name}
 
-Extracted Content:
-${extractedText}
+ACTUAL EXTRACTED CONTENT:
+${extractionResult.extractedText}
 
-[Note: This is extracted text content from the PDF. Some formatting may be lost during extraction.]
-
-Document Details:
+===== DOCUMENT DETAILS =====
 - File: ${file.name}
 - Size: ${Math.floor(file.size / 1024)}KB
-- Extracted: ${new Date().toLocaleString()}
-- Storage: IPFS Decentralized Network`
+- Total Pages: ${extractionResult.totalPages}
+- Pages with Text: ${extractionResult.extractedPages}
+- Total Characters: ${extractionResult.totalCharacters}
+- Extraction Date: ${new Date().toLocaleString()}
+- Storage: IPFS Decentralized Network
+
+[This is the actual text content extracted from the PDF using PDF.js parser. You can now ask specific questions about this document content.]`
+            } else {
+              console.log('⚠️ PDF text extraction failed or returned minimal content')
+              return extractionResult.extractedText // This will be the fallback content from the extractor
             }
 
-            // Method 2: If no readable text found, indicate it's likely an image-based PDF
-            console.log('⚠️ PDF appears to contain images or non-extractable content')
-            return `PDF Document: ${file.name}
-
-Content Analysis:
-This PDF file (${Math.floor(file.size / 1024)}KB) appears to contain primarily images, scanned content, or complex formatting that cannot be directly extracted as text.
-
-To analyze this document, you could:
-1. Use OCR software to extract text from images
-2. Manually copy and paste any text content
-3. Convert to a text-readable format
-
-Document Information:
-- File: ${file.name}
-- Size: ${file.size} bytes (${Math.floor(file.size / 1024)}KB)
-- Type: PDF (likely image-based or complex formatting)
-- Upload Time: ${new Date().toLocaleString()}
-- Storage: Secure IPFS storage with blockchain verification
-
-The document is safely stored and accessible, but text analysis requires extractable content.`
-
           } catch (e) {
-            console.error('PDF extraction error:', e)
+            console.error('PDF.js extraction error:', e)
             return `PDF Document: ${file.name}
 
-Error during content extraction. The file is stored successfully but content analysis is limited.
+PDF Text Extraction Error: ${e.message}
+
+The PDF could not be processed for text extraction. This may be due to:
+- Complex PDF structure or encryption
+- Scanned images without text layer
+- PDF.js compatibility issues
 
 File Details:
 - Name: ${file.name}
 - Size: ${Math.floor(file.size / 1024)}KB
 - Upload: ${new Date().toLocaleString()}
 
-For better analysis, try uploading the document in a text format (.txt, .md) or copy-paste the content directly.`
+The document is securely stored on IPFS. For text analysis, try:
+1. Converting to plain text format
+2. Using OCR if it's a scanned document
+3. Uploading a different format`
           }
           
         case 'doc':
