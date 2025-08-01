@@ -119,7 +119,7 @@ I can help with general questions about document management and platform feature
         default:
           // Unknown file type - check if it's readable text
           if (this.isReadableText(content)) {
-            console.log(`✅ Processing unknown file type as text: ${fileName}`)
+            console.log(`�� Processing unknown file type as text: ${fileName}`)
             return content
           } else {
             return `File: ${fileName}
@@ -597,12 +597,14 @@ The SECX tokenomics model creates sustainable value capture while incentivizing 
 
       console.log('📡 Fetching document content for:', fileName, 'Hash:', ipfsHash)
 
-      // First, try to get from localStorage (bulletproof IPFS stores metadata here)
+      // First, try to get ACTUAL file content from localStorage
       let documentContent = await this.getFromLocalStorage(ipfsHash, fileName)
       if (documentContent) {
-        console.log('✅ Retrieved content from local storage for:', fileName)
+        console.log('✅ Retrieved ACTUAL file content from storage for:', fileName)
         return documentContent
       }
+
+      console.log('⚠️ No actual file content found in storage for:', fileName)
 
       // Try multiple IPFS access patterns for better file retrieval
       const ipfsUrls = ipfsService.getDocumentContentUrls(ipfsHash, fileName)
