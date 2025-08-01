@@ -148,6 +148,65 @@ Please ensure the document is in a readable format and properly uploaded to IPFS
     return ratio > 0.7 // At least 70% printable characters
   }
 
+  // Enhanced detection for actual file content vs HTML directory listings
+  isActualFileContent(content, fileName, contentType) {
+    if (!content || content.length < 10) return false
+
+    // Definitely not file content if it's HTML
+    if (content.includes('<html>') || content.includes('<!DOCTYPE') ||
+        content.includes('<title>Index of') || content.includes('directory listing') ||
+        content.includes('<h1>Index of') || content.includes('Parent Directory')) {
+      return false
+    }
+
+    // Check content type indicators
+    if (contentType) {
+      // If content type suggests it's a proper file type, more likely to be actual content
+      if (contentType.includes('text/plain') ||
+          contentType.includes('application/pdf') ||
+          contentType.includes('application/msword') ||
+          contentType.includes('application/json')) {
+        return content.length > 50
+      }
+
+      // If content type is text/html but we're expecting a file, it's likely a directory listing
+      if (contentType.includes('text/html')) {
+        return false
+      }
+    }
+
+    // File extension based checks
+    const fileExt = fileName?.split('.').pop()?.toLowerCase()
+
+    if (fileExt === 'pdf') {
+      // PDF should start with %PDF or have PDF-like content
+      return content.startsWith('%PDF') || content.includes('PDF') || this.isReadableText(content)
+    }
+
+    if (fileExt === 'txt' || fileExt === 'md') {
+      // Text files should be readable and not contain HTML
+      return this.isReadableText(content) && !content.includes('<html>')
+    }
+
+    if (fileExt === 'json') {
+      // JSON should be parseable or at least contain JSON-like structure
+      try {
+        JSON.parse(content)
+        return true
+      } catch (e) {
+        return content.includes('{') && content.includes('}')
+      }
+    }
+
+    if (fileExt === 'doc' || fileExt === 'docx') {
+      // Word docs might have binary content or extracted text
+      return content.length > 100 && this.isReadableText(content)
+    }
+
+    // General check: if it's readable text and not HTML, it's likely file content
+    return this.isReadableText(content) && !content.includes('<html>') && content.length > 50
+  }
+
   getFileTypeFromName(fileName) {
     const ext = fileName.split('.').pop()?.toLowerCase()
     const typeMap = {
