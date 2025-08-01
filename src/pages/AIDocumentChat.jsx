@@ -431,10 +431,24 @@ Your document remains safely stored on IPFS. You can try your question again onc
                 />
                 <NeonButton
                   onClick={sendMessage}
-                  disabled={!selectedDocument || !message.trim() || isTyping || aiServiceStatus !== 'online'}
+                  disabled={
+                    !selectedDocument ||
+                    !message.trim() ||
+                    isTyping ||
+                    aiServiceStatus !== 'online' ||
+                    !currentDocumentContent ||
+                    currentDocumentContent.length < 50 ||
+                    currentDocumentContent.includes('❌')
+                  }
                   size="sm"
                   className="px-4"
-                  title={aiServiceStatus !== 'online' ? 'AI service is not available' : 'Send message'}
+                  title={
+                    aiServiceStatus !== 'online'
+                      ? 'AI service is not available'
+                      : !currentDocumentContent || currentDocumentContent.length < 50
+                      ? 'Waiting for document content to load...'
+                      : 'Send message'
+                  }
                 >
                   <PaperAirplaneIcon className="w-5 h-5" />
                 </NeonButton>
