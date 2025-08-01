@@ -12,6 +12,7 @@ import {
 import GlassCard from '../components/ui/GlassCard'
 import NeonButton from '../components/ui/NeonButton'
 import AIServiceStatus from '../components/ui/AIServiceStatus'
+import DocumentContentPreview from '../components/ui/DocumentContentPreview'
 import { useWallet } from '../contexts/WalletContext'
 import { useDocuments } from '../contexts/DocumentContext'
 import { useToast } from '../components/ui/Toast'
