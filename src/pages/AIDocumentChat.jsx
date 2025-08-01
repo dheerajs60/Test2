@@ -221,10 +221,22 @@ Your document remains safely stored on IPFS. You can try your question again onc
         {/* Document Selection */}
         <div className="lg:col-span-1">
           <GlassCard className="p-4">
-            <h3 className="text-lg font-semibold text-white mb-4 flex items-center space-x-2">
-              <DocumentIcon className="w-5 h-5" />
-              <span>Select Document</span>
-            </h3>
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-lg font-semibold text-white flex items-center space-x-2">
+                <DocumentIcon className="w-5 h-5" />
+                <span>Select Document</span>
+              </h3>
+              <button
+                onClick={() => {
+                  console.log('🔍 DEBUG: Checking stored content...')
+                  debugStoredContent()
+                }}
+                className="text-xs px-2 py-1 bg-blue-500/20 border border-blue-500/30 rounded text-blue-400 hover:bg-blue-500/30 transition-colors"
+                title="Debug stored content"
+              >
+                Debug
+              </button>
+            </div>
             
             <div className="space-y-3">
               {documents.map((doc) => (
