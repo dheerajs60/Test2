@@ -10,6 +10,7 @@ import {
 } from '@heroicons/react/24/outline'
 import googleAIService from '../../services/googleAIService'
 import documentUploadHandler from '../../services/documentUploadHandler'
+import pdfProcessingInterceptor from '../../services/pdfProcessingInterceptor'
 
 const DocumentContentPreview = ({ document, onContentChange }) => {
   const [isExpanded, setIsExpanded] = useState(false)
