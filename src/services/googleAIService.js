@@ -531,51 +531,54 @@ The SECX tokenomics model creates sustainable value capture while incentivizing 
         return documentContent
       }
 
-      // Try multiple IPFS gateways for better reliability
-      const ipfsUrls = ipfsService.getIPFSUrls(ipfsHash)
+      // Try multiple IPFS access patterns for better file retrieval
+      const ipfsUrls = ipfsService.getDocumentContentUrls(ipfsHash, fileName)
       let fetchError = null
 
-      for (const ipfsUrl of ipfsUrls) {
+      console.log(`🔍 Trying ${ipfsUrls.length} different IPFS access patterns for ${fileName}`)
+
+      for (let i = 0; i < ipfsUrls.length; i++) {
+        const ipfsUrl = ipfsUrls[i]
         try {
-          console.log('🔍 Trying IPFS gateway:', ipfsUrl)
+          console.log(`🔗 Attempt ${i + 1}/${ipfsUrls.length}: ${ipfsUrl}`)
 
           const response = await fetch(ipfsUrl, {
             method: 'GET',
             headers: {
-              'Accept': '*/*',
+              'Accept': 'text/plain, application/pdf, application/msword, application/vnd.openxmlformats-officedocument.wordprocessingml.document, text/*, */*',
             },
             timeout: 10000 // 10 second timeout
           })
 
           if (!response.ok) {
-            console.log(`❌ Gateway failed (${response.status}):`, ipfsUrl)
+            console.log(`❌ HTTP ${response.status}: ${ipfsUrl}`)
             continue
           }
 
-          console.log('✅ Successfully fetched from gateway:', ipfsUrl)
+          // Check content type to see if we got the actual file
+          const contentType = response.headers.get('content-type') || ''
+          console.log(`📄 Content-Type: ${contentType} from ${ipfsUrl}`)
 
-          // Get the response as text first to check if it's HTML
+          // Get the response as text first to check content
           const responseText = await response.text()
 
           // Check if we got an HTML directory listing instead of actual file content
-          if (responseText.includes('<html>') || responseText.includes('<!DOCTYPE') || responseText.includes('<title>')) {
-            console.log('⚠️ Received HTML directory page instead of file content from:', ipfsUrl)
+          if (responseText.includes('<html>') || responseText.includes('<!DOCTYPE') || responseText.includes('<title>Index of') || responseText.includes('directory listing')) {
+            console.log(`⚠️ Received HTML directory page (${responseText.length} chars) from: ${ipfsUrl}`)
             continue
           }
 
-          console.log(`📄 Document info: ${fileName} (${responseText.length} characters)`)
-
-          // Extract text content based on file type and content
-          if (responseText.length > 50 && this.isReadableText(responseText)) {
+          // Check if this looks like actual file content
+          if (this.isActualFileContent(responseText, fileName, contentType)) {
             documentContent = responseText
-            console.log(`✅ Successfully extracted ${documentContent.length} characters from document`)
+            console.log(`✅ Successfully retrieved actual file content (${documentContent.length} characters) from: ${ipfsUrl}`)
             break
           } else {
-            console.log('⚠️ Content not readable or too short, trying next gateway')
+            console.log(`⚠️ Content doesn't appear to be actual file (${responseText.length} chars): ${ipfsUrl}`)
             continue
           }
         } catch (err) {
-          console.log('❌ Error with gateway:', ipfsUrl, err.message)
+          console.log(`❌ Error with ${ipfsUrl}: ${err.message}`)
           fetchError = err
           continue
         }
