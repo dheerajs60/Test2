@@ -904,7 +904,7 @@ Please provide a detailed, content-specific answer:`
         }
       }
 
-      // Method 3: Check all localStorage keys for this hash
+      // Method 5: Check all localStorage keys for this hash
       for (let i = 0; i < localStorage.length; i++) {
         const key = localStorage.key(i)
         if (key && key.includes(ipfsHash)) {
@@ -914,6 +914,11 @@ Please provide a detailed, content-specific answer:`
             if (parsed.content && typeof parsed.content === 'string' && parsed.content.length > 50) {
               console.log('✅ Found content in key:', key, 'Length:', parsed.content.length)
               return parsed.content
+            }
+            // Also check for PDF extracted text in any key
+            if (parsed.extractedText && typeof parsed.extractedText === 'string' && parsed.extractedText.length > 50) {
+              console.log('✅ Found PDF extracted text in key:', key, 'Length:', parsed.extractedText.length)
+              return parsed.extractedText
             }
           } catch (e) {
             // Skip invalid entries
