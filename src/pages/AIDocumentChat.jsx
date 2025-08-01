@@ -270,7 +270,9 @@ const AIDocumentChat = () => {
                       : 'Select a document for AI analysis'
                     }
                   </p>
-                  <p className="text-xs text-neon-green">Powered by Google Gemini AI</p>
+                  <div className="flex items-center space-x-2 mt-1">
+                    <AIServiceStatus onStatusChange={setAiServiceStatus} />
+                  </div>
                 </div>
               </div>
               {messages.length > 0 && (
