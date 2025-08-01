@@ -250,6 +250,11 @@ const AIDocumentChat = () => {
                 <code className="text-xs text-gray-400 break-all">
                   {selectedDocument.ipfsHash.slice(0, 20)}...
                 </code>
+
+                <DocumentContentPreview
+                  document={selectedDocument}
+                  onContentChange={setCurrentDocumentContent}
+                />
               </motion.div>
             )}
           </GlassCard>
