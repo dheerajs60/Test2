@@ -378,8 +378,14 @@ const AIDocumentChat = () => {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && sendMessage()}
-                  placeholder={selectedDocument ? "Ask detailed questions about your document..." : "Select a document first"}
-                  disabled={!selectedDocument || isTyping}
+                  placeholder={
+                    !selectedDocument
+                      ? "Select a document first"
+                      : aiServiceStatus !== 'online'
+                      ? "AI service is not available..."
+                      : "Ask detailed questions about your document..."
+                  }
+                  disabled={!selectedDocument || isTyping || aiServiceStatus !== 'online'}
                   className="flex-1 bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-neon-green transition-all duration-200 disabled:opacity-50"
                 />
                 <NeonButton
