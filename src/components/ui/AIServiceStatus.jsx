@@ -126,8 +126,8 @@ const AIServiceStatus = ({ onStatusChange }) => {
       {lastChecked && status !== 'checking' && (
         <button
           onClick={checkAIServiceStatus}
-          className="text-xs text-gray-400 hover:text-white transition-colors ml-2"
-          title="Refresh status"
+          className="text-xs text-gray-400 hover:text-white transition-colors ml-2 px-1 py-0.5 rounded hover:bg-white/10"
+          title="Refresh AI service status"
         >
           ↻
         </button>
