@@ -167,8 +167,15 @@ const AIDocumentChat = () => {
         <h1 className="text-3xl font-bold text-white mb-4 flex items-center justify-center space-x-3">
           <SparklesIcon className="w-8 h-8 text-neon-green" />
           <span>AI Document Chat</span>
+          <div className="px-3 py-1 bg-neon-green/20 border border-neon-green/30 rounded-full">
+            <span className="text-xs text-neon-green font-medium">Real-time AI Powered</span>
+          </div>
         </h1>
-        <p className="text-gray-300">Ask questions about your uploaded documents using AI analysis</p>
+        <p className="text-gray-300">Ask questions about your IPFS documents using Google Gemini AI analysis</p>
+        <div className="flex items-center justify-center space-x-2 mt-2">
+          <div className="w-2 h-2 bg-neon-green rounded-full animate-pulse"></div>
+          <span className="text-xs text-gray-400">Real-time document content analysis from IPFS</span>
+        </div>
       </div>
 
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-4 gap-6">
