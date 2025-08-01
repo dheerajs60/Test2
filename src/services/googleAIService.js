@@ -674,21 +674,24 @@ The SECX tokenomics model creates sustainable value capture while incentivizing 
       return documentContent
     } catch (error) {
       console.error('❌ Error retrieving document content:', error)
-      // Return a helpful error message that encourages re-upload
-      return `Document: ${fileName} (IPFS: ${ipfsHash})
+      return `❌ Actual File Content Not Available
 
-❌ I was unable to retrieve the full content of this document from IPFS. This could be due to:
-- Network connectivity issues
-- IPFS gateway problems
-- The document might not be properly pinned
-- File format compatibility issues
+Document: ${fileName}
+IPFS Hash: ${ipfsHash}
+Error: ${error.message}
 
-To get full AI analysis, please try:
-1. Re-uploading the document
-2. Ensuring the document is a readable text format (PDF, DOC, TXT, etc.)
-3. Checking your internet connection
+**Why this happened:**
+This appears to be a demo document or the actual file content is not accessible. The system can only analyze documents where the real file content is available.
 
-However, I can still help with general questions about document management and SecureX platform features.`
+**How to fix this:**
+📤 **Upload a new document** - Use the Upload page to add a new file
+📄 **Use text formats** - .txt, .md, .json files work best for AI analysis
+🔄 **Avoid demo content** - Upload your own documents for real content analysis
+
+**What happens next:**
+Once you upload a new document, the AI will store and analyze the actual file content, allowing for detailed and accurate responses about your specific document content.
+
+The AI is designed to work like ChatGPT with documents - it needs access to the real file content to provide meaningful analysis.`
     }
   }
 
