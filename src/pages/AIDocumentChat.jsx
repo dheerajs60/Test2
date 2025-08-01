@@ -374,11 +374,11 @@ const AIDocumentChat = () => {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && sendMessage()}
-                  placeholder={selectedDocument ? "Ask about your document..." : "Select a document first"}
+                  placeholder={selectedDocument ? "Ask detailed questions about your document..." : "Select a document first"}
                   disabled={!selectedDocument || isTyping}
                   className="flex-1 bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-neon-green transition-all duration-200 disabled:opacity-50"
                 />
-                <NeonButton 
+                <NeonButton
                   onClick={sendMessage}
                   disabled={!selectedDocument || !message.trim() || isTyping}
                   size="sm"
@@ -387,10 +387,10 @@ const AIDocumentChat = () => {
                   <PaperAirplaneIcon className="w-5 h-5" />
                 </NeonButton>
               </div>
-              
+
               {selectedDocument && (
                 <p className="text-xs text-gray-400 mt-2">
-                  💡 AI will analyze "{selectedDocument.fileName}" to answer your questions
+                  🚀 Real-time AI will analyze the content of "{selectedDocument.fileName}" from IPFS to provide detailed answers
                 </p>
               )}
             </div>
