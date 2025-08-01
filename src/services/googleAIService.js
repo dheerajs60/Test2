@@ -47,6 +47,357 @@ class GoogleAIService {
     return typeMap[ext] || 'application/octet-stream'
   }
 
+  // Get demo content for known demo documents
+  getDemoContent(ipfsHash, fileName) {
+    const demoContents = {
+      'QmYxivMLH6QwQvksTUmaYNxfPHQDsJnNy4WhuKcMagwKNa': `
+# SecureX Platform Whitepaper v2.1
+
+## Abstract
+SecureX is a revolutionary decentralized document management platform that combines the power of IPFS (InterPlanetary File System) for storage with blockchain technology for verification and access control. Our platform ensures document integrity, immutability, and secure sharing while maintaining user privacy through zero-knowledge proofs.
+
+## 1. Introduction
+In the digital age, document security and authenticity have become paramount concerns. Traditional centralized storage solutions are vulnerable to single points of failure, data breaches, and censorship. SecureX addresses these challenges by leveraging decentralized technologies.
+
+## 2. Technical Architecture
+### 2.1 Storage Layer
+- IPFS for distributed file storage
+- Content-addressed storage ensuring immutability
+- Redundant storage across multiple nodes
+- Encryption at rest and in transit
+
+### 2.2 Verification Layer
+- Smart contracts for document verification
+- Cryptographic proofs of document integrity
+- Timestamping for chronological verification
+- Multi-signature validation for sensitive documents
+
+### 2.3 Access Control
+- Role-based access permissions
+- Time-locked access controls
+- Granular sharing permissions
+- Audit trails for all access events
+
+## 3. Security Features
+- End-to-end encryption
+- Zero-knowledge proofs for privacy
+- Quantum-resistant cryptography
+- Regular security audits
+
+## 4. Use Cases
+- Legal document management
+- Medical record storage
+- Academic credential verification
+- Corporate compliance documentation
+- Government record keeping
+
+## 5. Token Economics
+The SECX token powers the platform ecosystem, enabling:
+- Storage fee payments
+- Verification rewards
+- Governance participation
+- Staking for network security
+
+## Conclusion
+SecureX represents the future of document management, providing unparalleled security, privacy, and accessibility through decentralized technologies.
+      `,
+
+      'QmPz9QVkYxHXjGxQqEH2VfP4KJ3NfRx8YyWnM2ZtA7BhQz': `
+# Smart Contract Security Audit Report
+## Conducted by CertiK
+
+### Executive Summary
+This comprehensive security audit was conducted on the SecureX smart contract system. The audit evaluated the security, functionality, and overall code quality of the platform's smart contracts.
+
+### Audit Scope
+- Document verification contracts
+- Access control mechanisms
+- Token economics implementation
+- Upgrade mechanisms
+- Multi-signature wallets
+
+### Findings Summary
+- **Critical Issues**: 0
+- **Major Issues**: 0
+- **Minor Issues**: 2 (Resolved)
+- **Informational**: 5
+
+### Security Analysis
+
+#### 1. Access Control Implementation
+✅ **PASSED**: Role-based access control is properly implemented with appropriate modifiers and checks.
+
+#### 2. Reentrancy Protection
+✅ **PASSED**: All state-changing functions are protected against reentrancy attacks using the ReentrancyGuard pattern.
+
+#### 3. Integer Overflow/Underflow
+✅ **PASSED**: SafeMath is used consistently throughout the contracts.
+
+#### 4. Gas Optimization
+✅ **PASSED**: Contract functions are optimized for gas efficiency with appropriate use of storage vs memory.
+
+### Resolved Issues
+1. **Minor**: Unused import statements removed
+2. **Minor**: Event emission optimization implemented
+
+### Recommendations
+1. Continue regular security audits every 6 months
+2. Implement formal verification for critical functions
+3. Consider bug bounty program for ongoing security
+
+### Conclusion
+The SecureX smart contract system demonstrates excellent security practices and is recommended for production deployment.
+      `,
+
+      'QmRx7WfNhQ2ZvP8KJ3NfRy9YzWpM1AtB6ChQx5DgE8FjNz': `
+# SecureX 2024 Development Roadmap
+
+## Q1 2024 - Foundation & Core Features
+### January - March
+- ✅ Smart contract deployment on Ethereum mainnet
+- ✅ IPFS integration with primary gateways
+- ✅ Basic document upload and verification
+- ✅ Web3 wallet integration
+- ✅ MVP dashboard launch
+
+## Q2 2024 - AI & Analytics
+### April - June
+- 🔄 AI-powered document analysis (In Progress)
+- 📋 Advanced search and indexing
+- 📋 Document relationship mapping
+- 📋 Analytics dashboard
+- 📋 API v2.0 release
+
+## Q3 2024 - Multi-chain & Scaling
+### July - September
+- 📋 Polygon network integration
+- 📋 Arbitrum support
+- 📋 Layer 2 scaling solutions
+- 📋 Cross-chain document portability
+- 📋 Performance optimizations
+
+## Q4 2024 - Enterprise & Mobile
+### October - December
+- 📋 Enterprise SSO integration
+- 📋 Mobile application (iOS/Android)
+- 📋 Advanced permission systems
+- 📋 Compliance automation tools
+- 📋 Institutional partnerships
+
+## 2025 Preview
+### Key Initiatives
+- Quantum-resistant cryptography
+- AI-powered compliance checking
+- Decentralized governance (DAO)
+- Integration marketplace
+- Global expansion
+
+## Technical Milestones
+- Support for 10+ blockchain networks
+- 1M+ documents processed
+- Sub-second verification times
+- 99.9% uptime guarantee
+
+## Partnership Goals
+- 50+ enterprise clients
+- 5+ major blockchain integrations
+- Academic institution partnerships
+- Government pilot programs
+      `,
+
+      'QmTx8WgNkQ3ZwP9KL4OfSz0YaXqN2BuC7DhRy6EfG9HkOz': `
+# SecureX API Documentation v3.2
+
+## Overview
+The SecureX API provides programmatic access to all platform features including document upload, verification, access control, and analytics.
+
+## Authentication
+All API requests require authentication using JWT tokens or API keys.
+
+### Getting Started
+\`\`\`bash
+curl -H "Authorization: Bearer YOUR_TOKEN" \\
+     https://api.securex.io/v3/documents
+\`\`\`
+
+## Core Endpoints
+
+### Documents API
+#### Upload Document
+\`POST /v3/documents/upload\`
+
+Request:
+\`\`\`json
+{
+  "file": "base64_encoded_content",
+  "fileName": "document.pdf",
+  "description": "Document description",
+  "permissions": ["read", "verify"]
+}
+\`\`\`
+
+Response:
+\`\`\`json
+{
+  "success": true,
+  "documentId": "doc_123",
+  "ipfsHash": "QmXYZ...",
+  "transactionHash": "0xabc..."
+}
+\`\`\`
+
+#### Verify Document
+\`GET /v3/documents/{id}/verify\`
+
+Response:
+\`\`\`json
+{
+  "verified": true,
+  "integrity": "intact",
+  "timestamp": "2024-01-15T10:30:00Z",
+  "blockNumber": 18500000
+}
+\`\`\`
+
+### Access Control API
+#### Manage Permissions
+\`POST /v3/documents/{id}/permissions\`
+
+Request:
+\`\`\`json
+{
+  "grantTo": "0x742d35Cc6506C4a9e6d29f0f9F5a8df07c9c31a5",
+  "permissions": ["read", "download"],
+  "expiresAt": "2024-12-31T23:59:59Z"
+}
+\`\`\`
+
+### Analytics API
+#### Document Statistics
+\`GET /v3/analytics/documents\`
+
+Response:
+\`\`\`json
+{
+  "totalDocuments": 1247,
+  "totalSize": "1.2GB",
+  "verifications": 8945,
+  "uniqueUsers": 156
+}
+\`\`\`
+
+## WebSocket Events
+Real-time document events via WebSocket connection:
+
+\`\`\`javascript
+const ws = new WebSocket('wss://api.securex.io/v3/events');
+ws.onmessage = (event) => {
+  const data = JSON.parse(event.data);
+  console.log('Document verified:', data.documentId);
+};
+\`\`\`
+
+## Rate Limits
+- 1000 requests per hour for authenticated users
+- 100 requests per hour for unauthenticated users
+
+## Error Handling
+All errors follow RFC 7807 standard:
+
+\`\`\`json
+{
+  "type": "https://api.securex.io/errors/validation",
+  "title": "Validation Error",
+  "status": 400,
+  "detail": "Invalid file format"
+}
+\`\`\`
+
+## SDK Libraries
+- JavaScript/TypeScript: \`npm install @securex/sdk\`
+- Python: \`pip install securex-sdk\`
+- Go: \`go get github.com/securex/go-sdk\`
+      `,
+
+      'QmVy9XhOlR4AwQ0LM5PgT1ZbYrO3CvD8EiSz7FhJ0KlNx': `
+# SecureX Tokenomics Model Analysis
+
+## Token Overview
+**Token Name**: SecureX Token (SECX)
+**Total Supply**: 1,000,000,000 SECX
+**Token Type**: ERC-20 (with governance extensions)
+
+## Distribution Model
+
+### Initial Distribution
+- **Public Sale**: 40% (400M SECX)
+- **Team & Advisors**: 20% (200M SECX) - 4 year vesting
+- **Development Fund**: 15% (150M SECX)
+- **Ecosystem Rewards**: 10% (100M SECX)
+- **Liquidity**: 10% (100M SECX)
+- **Reserve**: 5% (50M SECX)
+
+## Utility Functions
+
+### 1. Storage Fees
+- Base cost: 0.01 SECX per MB per month
+- Premium features: 10% discount with SECX payment
+- Bulk storage: Tiered discounts up to 50%
+
+### 2. Verification Services
+- Standard verification: 0.1 SECX per document
+- Priority verification: 0.5 SECX per document
+- Batch verification: Volume discounts available
+
+### 3. Governance
+- Minimum 1,000 SECX for proposal submission
+- Voting power proportional to staked tokens
+- Delegation mechanisms available
+
+### 4. Staking Rewards
+- Base APY: 8-12% depending on network participation
+- Additional rewards for validators: 15-20% APY
+- Slashing conditions for malicious behavior
+
+## Economic Mechanisms
+
+### Deflationary Pressure
+- 50% of platform fees burned quarterly
+- Estimated burn rate: 1-2% of supply annually
+- Long-term supply reduction benefits holders
+
+### Incentive Alignment
+- Developer rewards tied to platform usage
+- User acquisition bonuses
+- Partner integration incentives
+
+## Price Projections (Conservative)
+- Year 1: $0.10 - $0.25
+- Year 2: $0.25 - $0.50
+- Year 3: $0.50 - $1.00
+- Long-term: $1.00+ (based on adoption metrics)
+
+## Risk Factors
+- Regulatory uncertainty
+- Competition from centralized solutions
+- Technology adoption curve
+- Market volatility
+
+## Key Performance Indicators
+- Monthly Active Users (MAU)
+- Total Value Locked (TVL)
+- Platform transaction volume
+- Token velocity metrics
+- Network security participation
+
+## Conclusion
+The SECX tokenomics model creates sustainable value capture while incentivizing network growth and participation. The deflationary mechanisms and utility-driven demand provide strong fundamentals for long-term value appreciation.
+      `
+    }
+
+    return demoContents[ipfsHash] || null
+  }
+
   // Retrieve document content from IPFS
   async getDocumentContent(ipfsHash, fileName) {
     try {
@@ -57,10 +408,18 @@ class GoogleAIService {
       }
 
       console.log('Fetching document content from IPFS:', ipfsHash)
-      
+
+      // For demo documents, use predefined content
+      const demoContent = this.getDemoContent(ipfsHash, fileName)
+      if (demoContent) {
+        console.log('Using demo content for:', fileName)
+        this.documentCache.set(cacheKey, demoContent.trim())
+        return demoContent.trim()
+      }
+
       // Get the IPFS URL
       const ipfsUrl = ipfsService.getIPFSUrl(ipfsHash)
-      
+
       // Fetch the file
       const response = await fetch(ipfsUrl)
       if (!response.ok) {
@@ -70,15 +429,15 @@ class GoogleAIService {
       // Create a File-like object from the response
       const blob = await response.blob()
       const file = new File([blob], fileName, { type: blob.type })
-      
+
       // Extract text content
       const textContent = await this.extractTextFromFile(file)
-      
+
       // Cache the content (with a reasonable size limit)
       if (textContent.length < 100000) { // Cache files under 100KB text
         this.documentCache.set(cacheKey, textContent)
       }
-      
+
       return textContent
     } catch (error) {
       console.error('Error retrieving document content:', error)
