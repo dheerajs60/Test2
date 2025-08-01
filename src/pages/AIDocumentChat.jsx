@@ -333,7 +333,10 @@ const AIDocumentChat = () => {
                   <div className="bg-white/10 text-white border border-white/20 px-4 py-3 rounded-2xl">
                     <div className="flex items-center space-x-2">
                       <SparklesIcon className="w-4 h-4 text-neon-green animate-pulse" />
-                      <span className="text-sm">AI is analyzing the document...</span>
+                      <div className="flex flex-col">
+                        <span className="text-sm">AI is analyzing the document content...</span>
+                        <span className="text-xs text-gray-400">Powered by Google Gemini AI</span>
+                      </div>
                       <div className="flex space-x-1">
                         <div className="w-2 h-2 bg-neon-green rounded-full animate-bounce"></div>
                         <div className="w-2 h-2 bg-neon-green rounded-full animate-bounce" style={{animationDelay: '0.1s'}}></div>
