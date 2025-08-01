@@ -847,9 +847,16 @@ Please provide a detailed, content-specific answer:`
     return fallbackResponses.default
   }
 
-  // Try to get file content from localStorage (bulletproof IPFS stores here)
+  // Try to get file content from localStorage and upload handler
   async getFromLocalStorage(ipfsHash, fileName) {
     try {
+      // First check the document upload handler for actual stored content
+      const storedContent = documentUploadHandler.getStoredContent(ipfsHash, fileName)
+      if (storedContent && storedContent.content) {
+        console.log('📦 Found actual stored file content for:', fileName)
+        return storedContent.content
+      }
+
       // Check bulletproof IPFS local storage
       const storedData = localStorage.getItem(`ipfs_${ipfsHash}`)
       if (storedData) {
