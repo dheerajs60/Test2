@@ -165,9 +165,28 @@ const Upload = () => {
             throw new Error(`IPFS upload failed: ${ipfsResult.error || 'Unknown error'}`)
           }
 
-          // Step 2: Store actual file content with the real IPFS hash for AI analysis
-          console.log('📁 Storing actual file content for AI analysis with hash:', ipfsResult.hash)
+          // Step 2: Process PDF files for text extraction (if applicable)
           setUploadProgress(prev => ({ ...prev, [fileObj.id]: 70 }))
+
+          if (fileObj.file.type === 'application/pdf' || fileObj.file.name.toLowerCase().endsWith('.pdf')) {
+            console.log('📄 PDF detected - processing for text extraction...')
+            setUploadProgress(prev => ({ ...prev, [fileObj.id]: 75 }))
+
+            try {
+              const pdfProcessingResult = await pdfProcessingInterceptor.interceptPDFUpload(fileObj.file, ipfsResult.hash)
+              if (pdfProcessingResult && pdfProcessingResult.success) {
+                console.log('✅ PDF text extraction completed:', pdfProcessingResult.metadata.totalCharacters, 'characters')
+              } else {
+                console.log('⚠️ PDF processing completed with limitations')
+              }
+            } catch (pdfError) {
+              console.warn('⚠️ PDF processing failed, continuing with upload:', pdfError.message)
+            }
+          }
+
+          // Step 3: Store file content for AI analysis
+          console.log('📁 Storing file content for AI analysis with hash:', ipfsResult.hash)
+          setUploadProgress(prev => ({ ...prev, [fileObj.id]: 80 }))
 
           await documentUploadHandler.storeFileContent(fileObj.file, ipfsResult.hash)
           console.log('✅ File content stored successfully for AI analysis')
