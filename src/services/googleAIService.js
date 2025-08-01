@@ -11,129 +11,140 @@ class GoogleAIService {
     }
   }
 
-  // Extract text content from blob based on file type
-  async extractTextFromBlob(blob, fileName, contentType) {
+  // Enhanced text extraction that processes actual file content
+  async processActualFileContent(content, fileName, contentType) {
     try {
-      console.log(`🔍 Extracting text from ${fileName} (${contentType})`)
+      console.log(`🔍 Processing actual file content: ${fileName} (${content.length} chars)`)
 
-      // Handle text-based files
-      if (contentType.includes('text/') ||
-          contentType.includes('application/json') ||
-          fileName.endsWith('.txt') ||
-          fileName.endsWith('.md') ||
-          fileName.endsWith('.json') ||
-          fileName.endsWith('.csv')) {
-        const text = await blob.text()
-        console.log(`✅ Extracted ${text.length} characters from text file`)
-        return text
-      }
+      const fileExt = fileName.split('.').pop()?.toLowerCase()
 
-      // Handle JSON files specifically
-      if (contentType.includes('json') || fileName.endsWith('.json')) {
-        const content = await blob.text()
-        try {
-          const parsed = JSON.parse(content)
-          const formatted = JSON.stringify(parsed, null, 2)
-          console.log(`✅ Extracted and formatted JSON content (${formatted.length} characters)`)
-          return formatted
-        } catch (e) {
-          console.log('⚠️ Invalid JSON, treating as plain text')
+      // Handle different file types based on extension and content
+      switch (fileExt) {
+        case 'txt':
+        case 'md':
+          // Plain text and markdown - return as is
+          console.log(`✅ Processing text file: ${fileName}`)
           return content
-        }
-      }
 
-      // Handle other document formats
-      if (fileName.endsWith('.pdf') || contentType.includes('pdf')) {
-        // For PDF, try to extract as text first, then fallback
-        try {
-          const text = await blob.text()
-          if (text && text.length > 100 && !text.startsWith('%PDF')) {
-            console.log(`✅ Extracted text from PDF-like file (${text.length} characters)`)
-            return text
+        case 'json':
+          // JSON - validate and format
+          try {
+            const parsed = JSON.parse(content)
+            const formatted = JSON.stringify(parsed, null, 2)
+            console.log(`✅ Processed and formatted JSON: ${fileName}`)
+            return formatted
+          } catch (e) {
+            console.log(`⚠️ Invalid JSON in ${fileName}, treating as plain text`)
+            return content
           }
-        } catch (e) {
-          console.log('⚠️ PDF text extraction failed, using metadata approach')
-        }
 
-        return `PDF Document: ${fileName}
+        case 'pdf':
+          // PDF content - handle various PDF text extraction results
+          if (content.startsWith('%PDF')) {
+            // This is raw PDF binary - try to extract readable text
+            const textMatch = content.match(/stream\s*(.+?)\s*endstream/gs)
+            if (textMatch) {
+              const extractedText = textMatch.join('\n').replace(/stream|endstream/g, '').trim()
+              if (extractedText.length > 100) {
+                console.log(`✅ Extracted text from PDF binary: ${fileName}`)
+                return extractedText
+              }
+            }
 
-This is a PDF document stored on IPFS. To provide better analysis, please upload the document in a text-readable format (such as .txt, .md, or copy-paste the content).
+            // If no readable text found in PDF, provide metadata
+            return `PDF Document: ${fileName}
 
-Current document info:
-- File: ${fileName}
-- Size: ${blob.size} bytes
-- Type: ${contentType}
+This PDF has been successfully uploaded and stored on IPFS. The document contains ${Math.floor(content.length / 1000)}KB of content.
 
-I can still help with:
-- Document security and management questions
-- IPFS storage best practices
-- SecureX platform features
-- General blockchain and cryptocurrency topics`
-      }
+Unfortunately, this PDF appears to contain mostly binary or non-text content (images, complex formatting, etc.) that cannot be directly analyzed as text.
 
-      // Handle Word documents
-      if (fileName.endsWith('.doc') || fileName.endsWith('.docx') ||
-          contentType.includes('word') || contentType.includes('document')) {
-        try {
-          const text = await blob.text()
-          if (text && text.length > 50) {
-            console.log(`✅ Extracted text from document file (${text.length} characters)`)
-            return text
+For better AI analysis, you can:
+1. Convert the PDF to plain text and upload as .txt
+2. Copy and paste the text content into a new document
+3. Use OCR software to extract text if it's a scanned document
+
+I can still help with questions about:
+- Document security and storage on IPFS
+- SecureX platform features and capabilities
+- Blockchain verification processes
+- File management best practices`
+          } else if (this.isReadableText(content)) {
+            // This appears to be extracted PDF text
+            console.log(`✅ Processing PDF text content: ${fileName}`)
+            return content
+          } else {
+            return `PDF Document: ${fileName}
+
+This PDF document is stored on IPFS but contains content that cannot be processed as readable text.
+
+Document size: ${Math.floor(content.length / 1000)}KB
+Storage: IPFS decentralized network
+Platform: SecureX
+
+The document may contain:
+- Images or scanned content requiring OCR
+- Complex formatting that needs text extraction
+- Binary data or special encodings
+
+For AI analysis, please upload the content in a text-readable format.`
           }
-        } catch (e) {
-          console.log('⚠️ Document text extraction failed')
-        }
 
-        return `Word Document: ${fileName}
+        case 'doc':
+        case 'docx':
+          // Word document content
+          if (this.isReadableText(content)) {
+            console.log(`✅ Processing Word document text: ${fileName}`)
+            return content
+          } else {
+            return `Word Document: ${fileName}
 
-This appears to be a Microsoft Word document. For better AI analysis, please:
-1. Convert to PDF and upload as text
-2. Copy and paste the content into a .txt file
-3. Export as plain text format
+This Microsoft Word document is stored on IPFS (${Math.floor(content.length / 1000)}KB).
 
-Current document info:
-- File: ${fileName}
-- Size: ${blob.size} bytes
-- Type: ${contentType}
+The document appears to contain complex formatting or binary content that cannot be directly analyzed as text.
 
-I can help with general document management questions while you prepare a text-readable version.`
-      }
+For AI analysis, please:
+1. Copy and paste the text content into a .txt file
+2. Export the document as plain text
+3. Save as PDF and upload the text version
 
-      // Try to read as text anyway for unknown formats
-      try {
-        const text = await blob.text()
-        if (text && text.length > 50 && this.isReadableText(text)) {
-          console.log(`✅ Successfully read unknown format as text (${text.length} characters)`)
-          return text
-        }
-      } catch (e) {
-        console.log('⚠️ Could not read as text')
-      }
+I can help with general questions about document management and platform features.`
+          }
 
-      // Fallback for unreadable files
-      console.log('❌ Could not extract readable text content')
-      return `Binary/Unknown File: ${fileName}
+        case 'csv':
+          // CSV data
+          console.log(`✅ Processing CSV data: ${fileName}`)
+          return content
 
-This file type (${contentType}) cannot be read as text. For AI analysis, please upload documents in readable formats such as:
+        default:
+          // Unknown file type - check if it's readable text
+          if (this.isReadableText(content)) {
+            console.log(`✅ Processing unknown file type as text: ${fileName}`)
+            return content
+          } else {
+            return `File: ${fileName}
+
+This file (${fileExt?.toUpperCase() || 'unknown type'}) is stored on IPFS but contains content that cannot be analyzed as text.
+
+File size: ${Math.floor(content.length / 1000)}KB
+Content type: ${contentType || 'unknown'}
+Platform: SecureX
+
+For AI analysis, please upload documents in text-readable formats such as:
 - .txt (Plain text)
 - .md (Markdown)
 - .json (JSON data)
-- .csv (Comma-separated values)
+- .csv (Spreadsheet data)
 
-Current file info:
-- Name: ${fileName}
-- Size: ${blob.size} bytes
-- Type: ${contentType}
-
-I can still help with questions about file management, IPFS storage, and SecureX platform features.`
-
+I can help with questions about file management, IPFS storage, and platform capabilities.`
+          }
+      }
     } catch (error) {
-      console.error('❌ Error extracting text from blob:', error)
+      console.error('❌ Error processing file content:', error)
       return `Document: ${fileName}
 
-Error extracting content: ${error.message}
+Error processing file content: ${error.message}
 
-Please ensure the document is in a readable format and properly uploaded to IPFS.`
+The file is stored on IPFS but encountered an issue during content processing. Please try uploading the document in a different format or contact support if the issue persists.`
     }
   }
 
