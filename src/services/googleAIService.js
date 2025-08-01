@@ -1,4 +1,5 @@
 import { ipfsService } from './ipfsService'
+import documentUploadHandler from './documentUploadHandler'
 
 class GoogleAIService {
   constructor() {
