@@ -232,8 +232,10 @@ The file is stored on IPFS but encountered an issue during content processing. P
     return typeMap[ext] || 'application/octet-stream'
   }
 
-  // Get demo content for known demo documents
+  // Demo content disabled - system now requires actual file content
   getDemoContent(ipfsHash, fileName) {
+    console.log('⚠️ Demo content access attempted but disabled. Hash:', ipfsHash, 'File:', fileName)
+    return null // Always return null to force actual content usage
     const demoContents = {
       'QmYxivMLH6QwQvksTUmaYNxfPHQDsJnNy4WhuKcMagwKNa': `
 # SecureX Platform Whitepaper v2.1
