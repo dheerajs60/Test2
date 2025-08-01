@@ -1,5 +1,6 @@
 import { ipfsService } from './ipfsService'
 import documentUploadHandler from './documentUploadHandler'
+import pdfProcessingInterceptor from './pdfProcessingInterceptor'
 
 class GoogleAIService {
   constructor() {
@@ -119,7 +120,7 @@ I can help with general questions about document management and platform feature
         default:
           // Unknown file type - check if it's readable text
           if (this.isReadableText(content)) {
-            console.log(`�� Processing unknown file type as text: ${fileName}`)
+            console.log(`✅ Processing unknown file type as text: ${fileName}`)
             return content
           } else {
             return `File: ${fileName}
