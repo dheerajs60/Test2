@@ -522,11 +522,17 @@ The SECX tokenomics model creates sustainable value capture while incentivizing 
         return this.documentCache.get(cacheKey)
       }
 
-      console.log('📡 Fetching document content from IPFS:', ipfsHash)
+      console.log('📡 Fetching document content for:', fileName, 'Hash:', ipfsHash)
+
+      // First, try to get from localStorage (bulletproof IPFS stores metadata here)
+      let documentContent = await this.getFromLocalStorage(ipfsHash, fileName)
+      if (documentContent) {
+        console.log('✅ Retrieved content from local storage for:', fileName)
+        return documentContent
+      }
 
       // Try multiple IPFS gateways for better reliability
       const ipfsUrls = ipfsService.getIPFSUrls(ipfsHash)
-      let documentContent = null
       let fetchError = null
 
       for (const ipfsUrl of ipfsUrls) {
@@ -548,20 +554,24 @@ The SECX tokenomics model creates sustainable value capture while incentivizing 
 
           console.log('✅ Successfully fetched from gateway:', ipfsUrl)
 
-          // Get the blob and determine content type
-          const blob = await response.blob()
-          const contentType = blob.type || this.getFileTypeFromName(fileName)
+          // Get the response as text first to check if it's HTML
+          const responseText = await response.text()
 
-          console.log(`📄 Document info: ${fileName} (${blob.size} bytes, ${contentType})`)
+          // Check if we got an HTML directory listing instead of actual file content
+          if (responseText.includes('<html>') || responseText.includes('<!DOCTYPE') || responseText.includes('<title>')) {
+            console.log('⚠️ Received HTML directory page instead of file content from:', ipfsUrl)
+            continue
+          }
 
-          // Extract text content based on file type
-          documentContent = await this.extractTextFromBlob(blob, fileName, contentType)
+          console.log(`📄 Document info: ${fileName} (${responseText.length} characters)`)
 
-          if (documentContent && documentContent.length > 50) {
+          // Extract text content based on file type and content
+          if (responseText.length > 50 && this.isReadableText(responseText)) {
+            documentContent = responseText
             console.log(`✅ Successfully extracted ${documentContent.length} characters from document`)
             break
           } else {
-            console.log('⚠️ Extracted content is too short, trying next gateway')
+            console.log('⚠️ Content not readable or too short, trying next gateway')
             continue
           }
         } catch (err) {
