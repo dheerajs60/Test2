@@ -20,17 +20,32 @@ const DocumentContentPreview = ({ document, onContentChange }) => {
 
   const loadDocumentContent = async () => {
     if (!document) return
-    
+
     setIsLoading(true)
     setContentStatus('loading')
     setError('')
-    
+
     try {
       console.log('🔍 Loading content for preview:', document.fileName)
+
+      // First check if we have actual stored content
+      const storedContent = documentUploadHandler.getStoredContent(document.ipfsHash, document.fileName)
+      if (storedContent && storedContent.content) {
+        console.log('✅ Found actual stored file content')
+        setDocumentContent(storedContent.content)
+        setContentStatus('loaded')
+
+        if (onContentChange) {
+          onContentChange(storedContent.content)
+        }
+        return
+      }
+
+      // Fallback to normal content retrieval
       const content = await googleAIService.getDocumentContent(document.ipfsHash, document.fileName)
       setDocumentContent(content)
       setContentStatus('loaded')
-      
+
       // Notify parent component about content availability
       if (onContentChange) {
         onContentChange(content)
