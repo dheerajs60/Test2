@@ -669,6 +669,8 @@ For the best AI analysis, I need access to the complete document content.`
         ]
       }
 
+      console.log('🚀 Sending request to Google AI API...')
+
       const response = await fetch(`${this.baseURL}?key=${this.apiKey}`, {
         method: 'POST',
         headers: {
@@ -679,21 +681,27 @@ For the best AI analysis, I need access to the complete document content.`
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}))
+        console.error('❌ Google AI API error:', response.status, errorData)
         throw new Error(`Google AI API error: ${response.status} - ${errorData.error?.message || response.statusText}`)
       }
 
       const data = await response.json()
-      
+      console.log('✅ Received response from Google AI API')
+
       if (!data.candidates || !data.candidates[0] || !data.candidates[0].content) {
+        console.error('❌ Invalid response format:', data)
         throw new Error('Invalid response format from Google AI API')
       }
 
       const aiResponse = data.candidates[0].content.parts[0].text
+      console.log(`📝 AI Response Length: ${aiResponse.length} characters`)
+      console.log(`🎯 AI Response Preview: "${aiResponse.substring(0, 100)}..."`)
+
       return aiResponse.trim()
 
     } catch (error) {
-      console.error('Error generating AI response:', error)
-      
+      console.error('❌ Error generating AI response:', error)
+
       // Provide a fallback response that's still helpful
       return this.generateFallbackResponse(userMessage, documentName, error.message)
     }
