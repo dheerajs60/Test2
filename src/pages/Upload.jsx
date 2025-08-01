@@ -148,7 +148,11 @@ const Upload = () => {
         ))
 
         try {
-          // Step 1: Upload to IPFS
+          // Step 1: Store actual file content for AI analysis
+          console.log('📁 Storing file content for AI analysis:', fileObj.file.name)
+          await documentUploadHandler.storeFileContent(fileObj.file, `temp_${fileObj.id}`)
+
+          // Step 2: Upload to IPFS
           console.log('🚀 Uploading to IPFS:', fileObj.file.name)
 
           const ipfsResult = await bulletproofIPFS.uploadFile(
@@ -163,6 +167,9 @@ const Upload = () => {
           if (!ipfsResult.success) {
             throw new Error(`IPFS upload failed: ${ipfsResult.error || 'Unknown error'}`)
           }
+
+          // Step 3: Update stored content with actual IPFS hash
+          await documentUploadHandler.storeFileContent(fileObj.file, ipfsResult.hash)
 
           // Step 2: Upload to blockchain (or simulate in demo mode)
           console.log('Uploading to blockchain:', ipfsResult.hash)
