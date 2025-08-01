@@ -362,7 +362,7 @@ The SecureX smart contract system demonstrates excellent security practices and 
 - 📋 Arbitrum support
 - 📋 Layer 2 scaling solutions
 - 📋 Cross-chain document portability
-- ��� Performance optimizations
+- 📋 Performance optimizations
 
 ## Q4 2024 - Enterprise & Mobile
 ### October - December
@@ -873,7 +873,22 @@ Please provide a detailed, content-specific answer:`
         return storedContent.content
       }
 
-      // Method 2: Check alternative storage key
+      // Method 3: Check PDF-specific storage
+      const pdfContentKey = `pdf_content_${ipfsHash}`
+      const pdfStoredContent = localStorage.getItem(pdfContentKey)
+      if (pdfStoredContent) {
+        try {
+          const parsed = JSON.parse(pdfStoredContent)
+          if (parsed.extractedText && parsed.extractedText.length > 50) {
+            console.log('✅ Found PDF extracted content via storage key:', parsed.extractedText.length, 'chars')
+            return parsed.extractedText
+          }
+        } catch (e) {
+          console.warn('Error parsing PDF content:', e)
+        }
+      }
+
+      // Method 4: Check alternative storage key
       const alternativeKey = `file_content_${ipfsHash}`
       const alternativeContent = localStorage.getItem(alternativeKey)
       if (alternativeContent) {
