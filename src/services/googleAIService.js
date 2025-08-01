@@ -2,9 +2,13 @@ import { ipfsService } from './ipfsService'
 
 class GoogleAIService {
   constructor() {
-    this.apiKey = 'AIzaSyBJ_JUDbRQ4YUBvVZY0N6baICWNg8521ag'
+    this.apiKey = import.meta.env.VITE_GOOGLE_AI_API_KEY || 'AIzaSyBJ_JUDbRQ4YUBvVZY0N6baICWNg8521ag'
     this.baseURL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent'
     this.documentCache = new Map()
+
+    if (!this.apiKey) {
+      console.warn('Google AI API key not found. Please set VITE_GOOGLE_AI_API_KEY environment variable.')
+    }
   }
 
   // Extract text content from different file types
