@@ -404,45 +404,95 @@ The SECX tokenomics model creates sustainable value capture while incentivizing 
       // Check cache first
       const cacheKey = `${ipfsHash}-${fileName}`
       if (this.documentCache.has(cacheKey)) {
+        console.log('📄 Using cached content for:', fileName)
         return this.documentCache.get(cacheKey)
       }
 
-      console.log('Fetching document content from IPFS:', ipfsHash)
+      console.log('📡 Fetching document content from IPFS:', ipfsHash)
 
-      // For demo documents, use predefined content
-      const demoContent = this.getDemoContent(ipfsHash, fileName)
-      if (demoContent) {
-        console.log('Using demo content for:', fileName)
-        this.documentCache.set(cacheKey, demoContent.trim())
-        return demoContent.trim()
+      // Try multiple IPFS gateways for better reliability
+      const ipfsUrls = ipfsService.getIPFSUrls(ipfsHash)
+      let documentContent = null
+      let fetchError = null
+
+      for (const ipfsUrl of ipfsUrls) {
+        try {
+          console.log('🔍 Trying IPFS gateway:', ipfsUrl)
+
+          const response = await fetch(ipfsUrl, {
+            method: 'GET',
+            headers: {
+              'Accept': '*/*',
+            },
+            timeout: 10000 // 10 second timeout
+          })
+
+          if (!response.ok) {
+            console.log(`❌ Gateway failed (${response.status}):`, ipfsUrl)
+            continue
+          }
+
+          console.log('✅ Successfully fetched from gateway:', ipfsUrl)
+
+          // Get the blob and determine content type
+          const blob = await response.blob()
+          const contentType = blob.type || this.getFileTypeFromName(fileName)
+
+          console.log(`📄 Document info: ${fileName} (${blob.size} bytes, ${contentType})`)
+
+          // Extract text content based on file type
+          documentContent = await this.extractTextFromBlob(blob, fileName, contentType)
+
+          if (documentContent && documentContent.length > 50) {
+            console.log(`✅ Successfully extracted ${documentContent.length} characters from document`)
+            break
+          } else {
+            console.log('⚠️ Extracted content is too short, trying next gateway')
+            continue
+          }
+        } catch (err) {
+          console.log('❌ Error with gateway:', ipfsUrl, err.message)
+          fetchError = err
+          continue
+        }
       }
 
-      // Get the IPFS URL
-      const ipfsUrl = ipfsService.getIPFSUrl(ipfsHash)
-
-      // Fetch the file
-      const response = await fetch(ipfsUrl)
-      if (!response.ok) {
-        throw new Error(`Failed to fetch document: ${response.statusText}`)
+      if (!documentContent) {
+        // If we couldn't fetch from any gateway, try demo content as last resort
+        console.log('🎯 All gateways failed, checking for demo content')
+        const demoContent = this.getDemoContent(ipfsHash, fileName)
+        if (demoContent) {
+          console.log('📝 Using demo content as fallback for:', fileName)
+          documentContent = demoContent.trim()
+        } else {
+          throw new Error(`Failed to fetch document from all IPFS gateways. Last error: ${fetchError?.message}`)
+        }
       }
 
-      // Create a File-like object from the response
-      const blob = await response.blob()
-      const file = new File([blob], fileName, { type: blob.type })
-
-      // Extract text content
-      const textContent = await this.extractTextFromFile(file)
-
-      // Cache the content (with a reasonable size limit)
-      if (textContent.length < 100000) { // Cache files under 100KB text
-        this.documentCache.set(cacheKey, textContent)
+      // Cache the content
+      if (documentContent && documentContent.length < 200000) { // Cache files under 200KB text
+        this.documentCache.set(cacheKey, documentContent)
+        console.log('💾 Content cached for:', fileName)
       }
 
-      return textContent
+      return documentContent
     } catch (error) {
-      console.error('Error retrieving document content:', error)
-      // Return a fallback content that still allows meaningful conversation
-      return `Document: ${fileName} (IPFS: ${ipfsHash})\n\nThis document is stored on IPFS but content could not be retrieved at this moment. However, I can still help you with:\n- General questions about document security\n- IPFS storage best practices\n- SecureX platform features\n- Document management strategies`
+      console.error('❌ Error retrieving document content:', error)
+      // Return a helpful error message that encourages re-upload
+      return `Document: ${fileName} (IPFS: ${ipfsHash})
+
+❌ I was unable to retrieve the full content of this document from IPFS. This could be due to:
+- Network connectivity issues
+- IPFS gateway problems
+- The document might not be properly pinned
+- File format compatibility issues
+
+To get full AI analysis, please try:
+1. Re-uploading the document
+2. Ensuring the document is a readable text format (PDF, DOC, TXT, etc.)
+3. Checking your internet connection
+
+However, I can still help with general questions about document management and SecureX platform features.`
     }
   }
 
