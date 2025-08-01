@@ -169,7 +169,9 @@ const DocumentContentPreview = ({ document, onContentChange }) => {
           <span>IPFS: {document.ipfsHash.slice(0, 20)}...</span>
           {documentContent && (
             <span>
-              {documentUploadHandler.getStoredContent(document.ipfsHash, document.fileName)
+              {document.fileName.toLowerCase().endsWith('.pdf') && pdfProcessingInterceptor.getProcessedContent(document.ipfsHash)
+                ? '📄 PDF text extracted'
+                : documentUploadHandler.getStoredContent(document.ipfsHash, document.fileName)
                 ? '🎯 Actual file content'
                 : documentContent.includes('❌') || documentContent.includes('This file type')
                 ? '⚠️ Limited content'
