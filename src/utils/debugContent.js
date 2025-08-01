@@ -52,6 +52,7 @@ export const debugStoredContent = () => {
   }
   
   console.log('📦 File Content Storage:', results.fileContent)
+  console.log('📄 PDF Extracted Content:', results.pdfContent)
   console.log('🗄️ IPFS Storage:', results.localStorage)
   console.log('📄 Documents:', results.documents)
   
