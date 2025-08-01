@@ -613,8 +613,30 @@ However, I can still help with general questions about document management and S
   // Generate AI response using Google's Gemini API
   async generateResponse(userMessage, documentContent, documentName) {
     try {
+      // Validate and log the content being analyzed
+      console.log('🤖 AI Analysis Request:')
+      console.log(`📄 Document: ${documentName}`)
+      console.log(`📊 Content Length: ${documentContent?.length || 0} characters`)
+      console.log(`❓ User Question: ${userMessage}`)
+
+      if (!documentContent || documentContent.length < 10) {
+        console.warn('⚠️ WARNING: Very short or empty document content!')
+        return `I notice that the document content appears to be very short or empty (${documentContent?.length || 0} characters). This might indicate an issue with retrieving the full document from IPFS.
+
+Please try:
+1. Re-uploading the document to ensure it's properly stored
+2. Checking that the document format is supported (TXT, PDF, DOC, JSON, etc.)
+3. Verifying your internet connection
+
+For the best AI analysis, I need access to the complete document content.`
+      }
+
+      // Log a preview of the content being analyzed (first 200 chars)
+      const contentPreview = documentContent.substring(0, 200) + (documentContent.length > 200 ? '...' : '')
+      console.log(`📝 Content Preview: "${contentPreview}"`)
+
       const prompt = this.buildPrompt(userMessage, documentContent, documentName)
-      
+
       const requestBody = {
         contents: [{
           parts: [{
@@ -622,7 +644,7 @@ However, I can still help with general questions about document management and S
           }]
         }],
         generationConfig: {
-          temperature: 0.7,
+          temperature: 0.3, // Lower temperature for more factual responses
           topK: 40,
           topP: 0.95,
           maxOutputTokens: 1024,
