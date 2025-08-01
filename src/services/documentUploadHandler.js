@@ -1,3 +1,5 @@
+import pdfTextExtractor from './pdfTextExtractor'
+
 // Enhanced Document Upload Handler
 // Ensures actual file content is stored and accessible for AI analysis
 
