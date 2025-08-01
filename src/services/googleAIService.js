@@ -849,24 +849,27 @@ Please provide a detailed, content-specific answer:`
     return fallbackResponses.default
   }
 
-  // Try to get file content from localStorage and upload handler
+  // Get ONLY actual stored file content - no generated content
   async getFromLocalStorage(ipfsHash, fileName) {
     try {
-      // First check the document upload handler for actual stored content
+      console.log('🔍 Searching for actual stored content for:', fileName, 'Hash:', ipfsHash)
+
+      // Method 1: Check document upload handler
       const storedContent = documentUploadHandler.getStoredContent(ipfsHash, fileName)
       if (storedContent && storedContent.content) {
-        console.log('📦 Found actual stored file content for:', fileName)
+        console.log('✅ Found stored content via upload handler:', storedContent.content.length, 'chars')
         return storedContent.content
       }
 
-      // Check if we have actual file content stored with a different storage key pattern
+      // Method 2: Check alternative storage key
       const alternativeKey = `file_content_${ipfsHash}`
       const alternativeContent = localStorage.getItem(alternativeKey)
       if (alternativeContent) {
         try {
           const parsed = JSON.parse(alternativeContent)
-          if (parsed.content) {
-            console.log('📦 Found actual file content with alternative key for:', fileName)
+          if (parsed.content && typeof parsed.content === 'string' && parsed.content.length > 50) {
+            console.log('✅ Found stored content via alternative key:', parsed.content.length, 'chars')
+            console.log('📄 Content preview:', parsed.content.substring(0, 200))
             return parsed.content
           }
         } catch (e) {
@@ -874,11 +877,28 @@ Please provide a detailed, content-specific answer:`
         }
       }
 
-      console.log('❌ No actual file content found in local storage for:', fileName, 'Hash:', ipfsHash)
+      // Method 3: Check all localStorage keys for this hash
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i)
+        if (key && key.includes(ipfsHash)) {
+          try {
+            const content = localStorage.getItem(key)
+            const parsed = JSON.parse(content)
+            if (parsed.content && typeof parsed.content === 'string' && parsed.content.length > 50) {
+              console.log('✅ Found content in key:', key, 'Length:', parsed.content.length)
+              return parsed.content
+            }
+          } catch (e) {
+            // Skip invalid entries
+          }
+        }
+      }
 
+      console.log('❌ NO ACTUAL FILE CONTENT FOUND for:', fileName, 'Hash:', ipfsHash)
       return null
+
     } catch (error) {
-      console.log('Local storage access failed:', error)
+      console.error('Error accessing stored content:', error)
       return null
     }
   }
