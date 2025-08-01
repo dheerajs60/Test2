@@ -71,42 +71,66 @@ class DocumentUploadHandler {
           }
           
         case 'pdf':
-          // PDF files - attempt text extraction
+          // PDF files - extract actual content using multiple methods
           try {
-            const text = await file.text()
-            if (text && text.length > 100 && this.isReadableText(text)) {
-              return text
-            } else {
-              // Create meaningful content for PDF that can't be read as text
+            console.log('📄 Attempting to extract actual content from PDF:', file.name)
+
+            // Method 1: Try to read as text (works for text-based PDFs)
+            const arrayBuffer = await file.arrayBuffer()
+            const text = new TextDecoder().decode(arrayBuffer)
+
+            // Look for readable text content in the PDF
+            const textMatches = text.match(/\w+[\w\s\.,!?;:'"()-]{20,}/g)
+            if (textMatches && textMatches.length > 5) {
+              const extractedText = textMatches.join(' ').substring(0, 5000) // Limit to 5000 chars
+              console.log('✅ Extracted readable text from PDF:', extractedText.length, 'characters')
               return `PDF Document: ${file.name}
 
-This is a PDF document (${Math.floor(file.size / 1024)}KB) uploaded to SecureX platform.
+Extracted Content:
+${extractedText}
+
+[Note: This is extracted text content from the PDF. Some formatting may be lost during extraction.]
 
 Document Details:
-- File Name: ${file.name}
-- Size: ${file.size} bytes (${Math.floor(file.size / 1024)}KB)
-- Type: PDF Document
-- Upload Time: ${new Date().toLocaleString()}
-
-Content Summary:
-This PDF document has been successfully uploaded and stored on IPFS for secure, decentralized access. The document is verified on the blockchain to ensure authenticity and immutability.
-
-The PDF may contain:
-- Text content (articles, reports, documentation)
-- Images and diagrams
-- Tables and structured data
-- Forms and interactive elements
-
-For detailed content analysis, you can:
-- Ask general questions about PDF documents
-- Inquire about document security features
-- Learn about IPFS storage benefits
-- Understand blockchain verification processes
-
-The document is now permanently stored and accessible through the SecureX decentralized platform.`
+- File: ${file.name}
+- Size: ${Math.floor(file.size / 1024)}KB
+- Extracted: ${new Date().toLocaleString()}
+- Storage: IPFS Decentralized Network`
             }
+
+            // Method 2: If no readable text found, indicate it's likely an image-based PDF
+            console.log('⚠️ PDF appears to contain images or non-extractable content')
+            return `PDF Document: ${file.name}
+
+Content Analysis:
+This PDF file (${Math.floor(file.size / 1024)}KB) appears to contain primarily images, scanned content, or complex formatting that cannot be directly extracted as text.
+
+To analyze this document, you could:
+1. Use OCR software to extract text from images
+2. Manually copy and paste any text content
+3. Convert to a text-readable format
+
+Document Information:
+- File: ${file.name}
+- Size: ${file.size} bytes (${Math.floor(file.size / 1024)}KB)
+- Type: PDF (likely image-based or complex formatting)
+- Upload Time: ${new Date().toLocaleString()}
+- Storage: Secure IPFS storage with blockchain verification
+
+The document is safely stored and accessible, but text analysis requires extractable content.`
+
           } catch (e) {
-            return `PDF Document: ${file.name} - Content extraction will be handled during analysis.`
+            console.error('PDF extraction error:', e)
+            return `PDF Document: ${file.name}
+
+Error during content extraction. The file is stored successfully but content analysis is limited.
+
+File Details:
+- Name: ${file.name}
+- Size: ${Math.floor(file.size / 1024)}KB
+- Upload: ${new Date().toLocaleString()}
+
+For better analysis, try uploading the document in a text format (.txt, .md) or copy-paste the content directly.`
           }
           
         case 'doc':
