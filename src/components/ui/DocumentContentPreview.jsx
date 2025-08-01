@@ -9,6 +9,7 @@ import {
   ArrowPathIcon
 } from '@heroicons/react/24/outline'
 import googleAIService from '../../services/googleAIService'
+import documentUploadHandler from '../../services/documentUploadHandler'
 
 const DocumentContentPreview = ({ document, onContentChange }) => {
   const [isExpanded, setIsExpanded] = useState(false)
