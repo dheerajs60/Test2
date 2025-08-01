@@ -191,9 +191,9 @@ const Upload = () => {
           await documentUploadHandler.storeFileContent(fileObj.file, ipfsResult.hash)
           console.log('✅ File content stored successfully for AI analysis')
 
-          // Step 2: Upload to blockchain (or simulate in demo mode)
+          // Step 4: Upload to blockchain (or simulate in demo mode)
           console.log('Uploading to blockchain:', ipfsResult.hash)
-          setUploadProgress(prev => ({ ...prev, [fileObj.id]: 70 }))
+          setUploadProgress(prev => ({ ...prev, [fileObj.id]: 85 }))
 
           // Upload to blockchain
           const contractResult = await contractService.uploadDocument(
