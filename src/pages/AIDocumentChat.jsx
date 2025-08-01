@@ -24,6 +24,7 @@ const AIDocumentChat = () => {
   const [message, setMessage] = useState('')
   const [messages, setMessages] = useState([])
   const [isTyping, setIsTyping] = useState(false)
+  const [aiServiceStatus, setAiServiceStatus] = useState('checking')
   const messagesEndRef = useRef(null)
   const { isConnected, address } = useWallet()
   const { documents } = useDocuments()
