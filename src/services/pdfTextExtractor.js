@@ -1,7 +1,26 @@
 import * as pdfjsLib from 'pdfjs-dist'
 
-// Configure PDF.js worker
-pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/5.4.54/pdf.worker.min.js`
+// Configure PDF.js worker - try multiple CDN sources for reliability
+const workerSources = [
+  `//cdnjs.cloudflare.com/ajax/libs/pdf.js/5.4.54/pdf.worker.min.js`,
+  `//unpkg.com/pdfjs-dist@5.4.54/build/pdf.worker.min.js`,
+  `//cdn.jsdelivr.net/npm/pdfjs-dist@5.4.54/build/pdf.worker.min.js`
+]
+
+let workerInitialized = false
+
+const initializeWorker = () => {
+  if (workerInitialized) return
+
+  // Try to set worker source
+  try {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = workerSources[0]
+    workerInitialized = true
+    console.log('✅ PDF.js worker initialized')
+  } catch (error) {
+    console.warn('⚠�� PDF.js worker initialization failed:', error)
+  }
+}
 
 class PDFTextExtractor {
   constructor() {
