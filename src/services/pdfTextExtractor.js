@@ -6,25 +6,15 @@ const initializeWorker = async () => {
   if (workerInitialized) return
 
   try {
-    // Set worker source to a reliable CDN that works with import restrictions
-    const workerSrc = 'https://unpkg.com/pdfjs-dist@5.4.54/build/pdf.worker.min.js'
-    console.log('🔧 Initializing PDF.js worker with CDN source:', workerSrc)
-
-    pdfjsLib.GlobalWorkerOptions.workerSrc = workerSrc
+    // Disable worker entirely to avoid CDN fetching issues
+    // This will make PDF.js run synchronously on the main thread
+    console.log('🔧 Disabling PDF.js worker to avoid CDN issues...')
+    pdfjsLib.GlobalWorkerOptions.workerSrc = false
     workerInitialized = true
-    console.log('✅ PDF.js worker initialized successfully')
+    console.log('✅ PDF.js configured for main thread processing')
   } catch (error) {
-    console.warn('⚠️ Worker initialization failed, trying fallback...', error.message)
-
-    try {
-      // Fallback: disable worker and use main thread
-      pdfjsLib.GlobalWorkerOptions.workerSrc = null
-      workerInitialized = true
-      console.log('⚠️ Worker disabled, using main thread processing')
-    } catch (fallbackError) {
-      console.error('❌ All worker initialization methods failed:', fallbackError.message)
-      throw fallbackError
-    }
+    console.error('❌ Failed to configure PDF.js:', error.message)
+    throw error
   }
 }
 
