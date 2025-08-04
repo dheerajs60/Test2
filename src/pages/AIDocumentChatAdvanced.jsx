@@ -47,7 +47,7 @@ const AIDocumentChatAdvanced = () => {
   // Advanced features state
   const [conversationHistory, setConversationHistory] = useState([])
   const [currentConversationId, setCurrentConversationId] = useState(null)
-  const [suggestedQuestions, setSuggestedQuestions] = useState([])
+  // Removed suggested questions functionality per user request
   
   const messagesEndRef = useRef(null)
   const inputRef = useRef(null)
