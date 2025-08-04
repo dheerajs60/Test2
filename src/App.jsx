@@ -32,7 +32,7 @@ const App = () => {
       case 'download':
         return <DownloadCenter />
       case 'chat':
-        return <AIDocumentChat />
+        return <AIDocumentChatAdvanced />
       case 'control':
         return <AccessControl />
       default:
