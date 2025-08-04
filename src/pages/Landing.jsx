@@ -386,7 +386,7 @@ const Landing = ({ onNavigateToDashboard }) => {
                 </div>
 
                 {/* Content */}
-                <div className="pt-6 clear-both">
+                <div className="pt-4 clear-both">
                   <h4 className="text-base font-bold text-white mb-3 group-hover:text-purple-300 transition-colors flex items-center">
                     <span className="mr-2">📄</span>
                     <span>{feature.title}</span>
