@@ -64,7 +64,7 @@ class PDFTextExtractor {
 
   async initializePDFJS() {
     try {
-      initializeWorker()
+      await initializeWorker()
       this.isInitialized = true
       console.log('✅ PDF.js initialized successfully')
     } catch (error) {
