@@ -213,37 +213,97 @@ You can ask questions about:
   // Fetch PDF from IPFS and process it
   async fetchAndProcessPDFFromIPFS(document) {
     try {
-      const ipfsUrls = ipfsService.getIPFSUrls(document.ipfsHash)
-      
-      for (const url of ipfsUrls) {
+      console.log('🔗 Attempting to fetch PDF from IPFS:', document.ipfsHash)
+
+      // Get various URL patterns for IPFS access
+      const ipfsUrls = this.getEnhancedIPFSUrls(document.ipfsHash, document.fileName)
+
+      for (let i = 0; i < ipfsUrls.length; i++) {
+        const url = ipfsUrls[i]
         try {
-          console.log('🔗 Fetching PDF from:', url)
-          const response = await fetch(url)
-          
+          console.log(`🔍 Trying URL ${i + 1}/${ipfsUrls.length}:`, url)
+
+          const response = await fetch(url, {
+            method: 'GET',
+            headers: {
+              'Accept': 'application/pdf, */*',
+              'Cache-Control': 'no-cache'
+            },
+            timeout: 15000 // 15 second timeout
+          })
+
           if (response.ok) {
+            const contentType = response.headers.get('content-type') || ''
             const blob = await response.blob()
-            
+
+            console.log(`📄 Response details: ${contentType}, ${blob.size} bytes`)
+
+            // Check if we got HTML directory listing instead of PDF
+            if (contentType.includes('text/html')) {
+              console.log('⚠️ Got HTML response, likely directory listing')
+              continue
+            }
+
             // Check if we got actual PDF content
-            if (blob.type.includes('pdf') || blob.size > 1000) {
+            if (blob.size > 1000 && (contentType.includes('pdf') || blob.type.includes('pdf'))) {
+              console.log('✅ Valid PDF content detected, processing...')
+
               const file = new File([blob], document.fileName, { type: 'application/pdf' })
               const pdfResult = await pdfTextExtractor.extractTextFromPDF(file)
-              
+
               if (pdfResult.success && pdfResult.extractedText.length > 100) {
+                console.log('✅ PDF text extraction successful:', pdfResult.extractedText.length, 'chars')
                 return pdfResult.extractedText
+              } else {
+                console.log('⚠️ PDF extraction failed or returned minimal content')
               }
+            } else {
+              console.log('⚠️ Invalid or small response, likely not actual PDF content')
             }
+          } else {
+            console.log(`❌ HTTP ${response.status}: ${url}`)
           }
         } catch (urlError) {
-          console.log('⚠️ Failed to fetch from URL:', url, urlError.message)
+          console.log('❌ Network error with URL:', url, urlError.message)
           continue
         }
       }
-      
-      throw new Error('Could not fetch or process PDF from any IPFS gateway')
+
+      console.log('❌ All IPFS URLs failed for PDF:', document.fileName)
+      return null
+
     } catch (error) {
       console.error('❌ Error fetching PDF from IPFS:', error)
-      return this.createPDFPlaceholder(document, error.message)
+      return null
     }
+  }
+
+  // Get enhanced IPFS URLs with various access patterns
+  getEnhancedIPFSUrls(ipfsHash, fileName) {
+    const gateways = [
+      'https://ipfs.io/ipfs',
+      'https://gateway.pinata.cloud/ipfs',
+      'https://cloudflare-ipfs.com/ipfs',
+      'https://dweb.link/ipfs'
+    ]
+
+    const urls = []
+
+    gateways.forEach(gateway => {
+      // Direct hash access
+      urls.push(`${gateway}/${ipfsHash}`)
+
+      // File-specific access patterns
+      if (fileName) {
+        urls.push(`${gateway}/${ipfsHash}/${fileName}`)
+        urls.push(`${gateway}/${ipfsHash}/${encodeURIComponent(fileName)}`)
+      }
+
+      // Raw access
+      urls.push(`${gateway}/${ipfsHash}?raw=true`)
+    })
+
+    return urls
   }
 
   // Extract content from other file formats
