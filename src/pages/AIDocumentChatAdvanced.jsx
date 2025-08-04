@@ -200,12 +200,18 @@ const AIDocumentChatAdvanced = () => {
         type: 'ai',
         text: responseText,
         timestamp: new Date().toLocaleTimeString(),
-        document: selectedDocument.fileName
+        sources: result.sources,
+        documentsUsed: result.documentsUsed
       }
 
       setMessages(prev => [...prev, aiMessage])
-      toast.success('Response generated successfully')
-      
+
+      if (result.documentsUsed > 0) {
+        toast.success(`Response generated using ${result.documentsUsed} document${result.documentsUsed > 1 ? 's' : ''}`)
+      } else {
+        toast.success('Response generated')
+      }
+
       // Save conversation
       saveConversation([...messages, userMessage, aiMessage])
       
