@@ -259,7 +259,7 @@ The document has been successfully uploaded and stored on IPFS and remains secur
       return {
         healthy: true,
         workerInitialized,
-        workerDisabled: pdfjsLib.GlobalWorkerOptions.workerSrc === false,
+        workerDisabled: pdfjsLib.GlobalWorkerOptions.workerSrc === '',
         processingMode: 'main-thread-synchronous'
       }
     } catch (error) {
