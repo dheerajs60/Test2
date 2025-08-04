@@ -7,9 +7,9 @@ const initializeWorker = async () => {
 
   try {
     // Disable worker entirely to avoid CDN fetching issues
-    // This will make PDF.js run synchronously on the main thread
+    // Setting to empty string disables the worker and uses main thread
     console.log('🔧 Disabling PDF.js worker to avoid CDN issues...')
-    pdfjsLib.GlobalWorkerOptions.workerSrc = false
+    pdfjsLib.GlobalWorkerOptions.workerSrc = ''
     workerInitialized = true
     console.log('✅ PDF.js configured for main thread processing')
   } catch (error) {
