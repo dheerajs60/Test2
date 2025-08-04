@@ -183,13 +183,39 @@ class PDFTextExtractor {
 
     } catch (error) {
       console.error('❌ PDF text extraction failed:', error)
-      
+
+      // Provide more specific error messaging
+      let errorMessage = error.message
+      let errorSolution = ''
+
+      if (error.message.includes('worker') || error.message.includes('import')) {
+        errorMessage = 'PDF.js worker loading issue - trying alternative processing method'
+        errorSolution = 'Attempting to reinitialize PDF worker with different configuration...'
+
+        // Try to reinitialize with a different approach
+        try {
+          console.log('🔄 Attempting PDF worker reinitialization...')
+          workerInitialized = false
+          await this.initializePDFJS()
+
+          if (this.isInitialized) {
+            console.log('✅ Worker reinitialized, retrying extraction...')
+            // Try extraction one more time with reinitialized worker
+            return await this.extractTextFromPDF(file)
+          }
+        } catch (retryError) {
+          console.warn('⚠️ Worker reinitialization failed:', retryError.message)
+        }
+      }
+
       return {
         success: false,
         fileName: file.name,
-        error: error.message,
+        error: errorMessage,
+        errorSolution: errorSolution,
         extractedText: this.createFallbackContent(file, error),
-        extractionTime: new Date().toISOString()
+        extractionTime: new Date().toISOString(),
+        workerStatus: workerInitialized ? 'initialized' : 'failed'
       }
     }
   }
