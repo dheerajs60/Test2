@@ -20,6 +20,8 @@ const App = () => {
 
   const renderPage = () => {
     switch (currentPage) {
+      case 'landing':
+        return <Landing />
       case 'overview':
         return <Overview />
       case 'upload':
@@ -37,8 +39,13 @@ const App = () => {
       case 'control':
         return <AccessControl />
       default:
-        return <Overview />
+        return <Landing />
     }
+  }
+
+  // Navigation function to be passed to Landing page
+  const navigateToDashboard = () => {
+    setCurrentPage('overview')
   }
 
   return (
