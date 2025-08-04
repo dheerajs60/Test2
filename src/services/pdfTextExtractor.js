@@ -274,6 +274,50 @@ The document has been successfully uploaded and stored on IPFS and remains secur
     return this.isInitialized
   }
 
+  // Health check for the PDF.js worker
+  async checkWorkerHealth() {
+    try {
+      if (!workerInitialized) {
+        await initializeWorker()
+      }
+
+      // Test basic PDF.js functionality
+      const testArrayBuffer = new ArrayBuffer(1024)
+
+      try {
+        const loadingTask = pdfjsLib.getDocument({
+          data: testArrayBuffer,
+          verbosity: 0
+        })
+
+        // This should fail quickly since it's not a valid PDF, but it tests the worker
+        await loadingTask.promise
+      } catch (error) {
+        // Expected to fail, but if it fails due to worker issues we'll know
+        if (error.message.includes('worker') || error.message.includes('import')) {
+          return {
+            healthy: false,
+            workerInitialized,
+            error: error.message
+          }
+        }
+        // This is expected - invalid PDF data
+      }
+
+      return {
+        healthy: true,
+        workerInitialized,
+        workerSrc: pdfjsLib.GlobalWorkerOptions.workerSrc
+      }
+    } catch (error) {
+      return {
+        healthy: false,
+        workerInitialized,
+        error: error.message
+      }
+    }
+  }
+
   // Get PDF metadata without full text extraction
   async getPDFMetadata(file) {
     try {
