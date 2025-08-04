@@ -72,14 +72,15 @@ const Landing = ({ onNavigateToDashboard }) => {
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.6 }}
-            className="flex items-center justify-center mb-8"
+            className="flex items-center justify-center mb-6"
           >
-            <div className="w-16 h-16 bg-gradient-to-br from-neon-green to-blue-500 rounded-2xl flex items-center justify-center mr-4">
-              <span className="text-gray-900 font-bold text-3xl">S</span>
+            <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-blue-500 rounded-xl flex items-center justify-center mr-3">
+              <ShieldCheckIcon className="w-6 h-6 text-white" />
             </div>
-            <h1 className="text-5xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-blue-600 bg-clip-text text-transparent">
+            <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-400 via-blue-400 to-purple-500 bg-clip-text text-transparent">
               SecureX
             </h1>
+            <SparklesIcon className="w-6 h-6 text-purple-400 ml-2" />
           </motion.div>
 
           {/* Tagline */}
@@ -87,7 +88,7 @@ const Landing = ({ onNavigateToDashboard }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.6 }}
-            className="text-3xl sm:text-4xl font-bold mb-6"
+            className="text-2xl font-semibold mb-4 text-white"
           >
             Web3 + AI Powered Document Intelligence Platform
           </motion.h2>
@@ -97,14 +98,14 @@ const Landing = ({ onNavigateToDashboard }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.6 }}
-            className="flex flex-wrap justify-center items-center gap-4 text-lg text-blue-200 mb-12"
+            className="flex flex-wrap justify-center items-center gap-4 text-sm text-purple-200 mb-8"
           >
             <span>Secure</span>
-            <span className="text-blue-400">•</span>
+            <span className="text-purple-400">•</span>
             <span>Intelligent</span>
-            <span className="text-blue-400">•</span>
+            <span className="text-purple-400">•</span>
             <span>Verifiable</span>
-            <span className="text-blue-400">•</span>
+            <span className="text-purple-400">•</span>
             <span>Decentralized</span>
           </motion.div>
 
@@ -114,15 +115,12 @@ const Landing = ({ onNavigateToDashboard }) => {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.8, duration: 0.6 }}
           >
-            <NeonButton
+            <button
               onClick={onNavigateToDashboard}
-              size="lg"
-              className="text-xl px-12 py-4 shadow-2xl shadow-neon-green/30"
+              className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-8 py-3 rounded-full font-semibold transition-all duration-300 shadow-lg hover:shadow-xl"
             >
-              <ChartBarIcon className="w-6 h-6 mr-2" />
-              Dashboard
-              <ArrowRightIcon className="w-6 h-6 ml-2" />
-            </NeonButton>
+              View Dashboard
+            </button>
           </motion.div>
         </div>
       </motion.header>
