@@ -220,7 +220,7 @@ The file remains securely stored and accessible through the SecureX platform.`
 
   // Check if PDF.js is ready
   isReady() {
-    return this.isReady
+    return this.isInitialized
   }
 
   // Get PDF metadata without full text extraction
