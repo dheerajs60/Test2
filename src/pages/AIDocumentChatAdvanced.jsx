@@ -703,16 +703,11 @@ I'll analyze your documents and provide intelligent responses just like ChatGPT!
                     style={{ minHeight: '50px', maxHeight: '150px' }}
                   />
                   
-                  {selectedDocument && processingStatus !== 'completed' && (
-                    <p className="text-xs text-yellow-400 mt-2">
-                      Document is being processed. Please wait before asking questions.
-                    </p>
-                  )}
                 </div>
 
                 <NeonButton
                   onClick={sendMessage}
-                  disabled={!selectedDocument || !inputMessage.trim() || isTyping || processingStatus !== 'completed'}
+                  disabled={!inputMessage.trim() || isTyping}
                   className="px-6 py-3 flex items-center space-x-2"
                 >
                   <PaperAirplaneIcon className="w-5 h-5" />
