@@ -5,6 +5,7 @@ import { IPFSProviderProvider } from './contexts/IPFSProviderContext'
 import { ToastProvider } from './components/ui/Toast'
 import DashboardLayout from './components/layout/DashboardLayout'
 import ErrorBoundary from './components/ErrorBoundary'
+import Landing from './pages/Landing'
 import Overview from './pages/Overview'
 import Upload from './pages/Upload'
 import RecentDocuments from './pages/RecentDocuments'
@@ -15,7 +16,7 @@ import AIDocumentChatAdvanced from './pages/AIDocumentChatAdvanced'
 import AccessControl from './pages/AccessControl'
 
 const App = () => {
-  const [currentPage, setCurrentPage] = useState('overview')
+  const [currentPage, setCurrentPage] = useState('landing')
 
   const renderPage = () => {
     switch (currentPage) {
