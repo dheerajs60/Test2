@@ -1,0 +1,305 @@
+import React from 'react'
+import { motion } from 'framer-motion'
+import { useNavigate } from 'react-router-dom'
+import {
+  DocumentTextIcon,
+  ShieldCheckIcon,
+  CloudArrowUpIcon,
+  ChartBarIcon,
+  SparklesIcon,
+  ArrowRightIcon,
+  RocketLaunchIcon,
+  FolderIcon,
+  ShieldExclamationIcon
+} from '@heroicons/react/24/outline'
+import NeonButton from '../components/ui/NeonButton'
+
+const Landing = () => {
+  const navigate = useNavigate()
+
+  const features = [
+    {
+      icon: SparklesIcon,
+      title: "AI-Powered Document Summarization",
+      description: "Intelligent analysis and extraction of key insights from your documents using advanced AI models.",
+      tags: ["AI Processing", "NLP", "SUMMARY"]
+    },
+    {
+      icon: ShieldCheckIcon,
+      title: "Blockchain-Based Document Verification",
+      description: "Immutable proof of authenticity with cryptographic verification on the blockchain.",
+      tags: ["HASH:", "VERIFY", "SECURE"]
+    },
+    {
+      icon: CloudArrowUpIcon,
+      title: "Upload & Store with Proof-of-Integrity",
+      description: "Secure file storage with cryptographic proof and distributed backup systems.",
+      tags: ["IPFS", "UPLOAD", "PROOF"]
+    },
+    {
+      icon: ChartBarIcon,
+      title: "Intelligent Dashboard",
+      description: "Comprehensive analytics and management interface for all your document operations.",
+      tags: ["Dashboard", "STATS", "MANAGE"]
+    }
+  ]
+
+  const techStack = {
+    Frontend: ["React.js", "Tailwind CSS", "Framer Motion", "Web3.js"],
+    Backend: ["Node.js", "Express", "Smart Contracts", "API Gateway"],
+    "AI/NLP": ["Gemini AI", "PDF.js", "Text Processing", "ML Models"],
+    Blockchain: ["Ethereum", "Ethers.js", "Solidity", "MetaMask"],
+    Storage: ["IPFS", "Pinata", "Local Storage", "Distributed Hash"]
+  }
+
+  const team = [
+    { initials: "AM", role: "Full Stack Developer", github: "alexsmith" },
+    { initials: "SJ", role: "Blockchain Developer", github: "sarajones" },
+    { initials: "MK", role: "AI/ML Engineer", github: "mikekelly" },
+    { initials: "LW", role: "Frontend Developer", github: "lisawang" }
+  ]
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 text-white overflow-x-hidden">
+      {/* Header Section */}
+      <motion.header
+        initial={{ opacity: 0, y: -50 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className="relative z-10 pt-16 pb-24 px-4 sm:px-6 lg:px-8"
+      >
+        <div className="max-w-6xl mx-auto text-center">
+          {/* Logo */}
+          <motion.div
+            initial={{ scale: 0.8, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ delay: 0.2, duration: 0.6 }}
+            className="flex items-center justify-center mb-8"
+          >
+            <div className="w-16 h-16 bg-gradient-to-br from-neon-green to-blue-500 rounded-2xl flex items-center justify-center mr-4">
+              <span className="text-gray-900 font-bold text-3xl">S</span>
+            </div>
+            <h1 className="text-5xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-blue-600 bg-clip-text text-transparent">
+              SecureX
+            </h1>
+          </motion.div>
+
+          {/* Tagline */}
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.6 }}
+            className="text-3xl sm:text-4xl font-bold mb-6"
+          >
+            Web3 + AI Powered Document Intelligence Platform
+          </motion.h2>
+
+          {/* Subtext */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6, duration: 0.6 }}
+            className="flex flex-wrap justify-center items-center gap-4 text-lg text-blue-200 mb-12"
+          >
+            <span>Secure</span>
+            <span className="text-blue-400">•</span>
+            <span>Intelligent</span>
+            <span className="text-blue-400">•</span>
+            <span>Verifiable</span>
+            <span className="text-blue-400">•</span>
+            <span>Decentralized</span>
+          </motion.div>
+
+          {/* Dashboard Button */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.8, duration: 0.6 }}
+          >
+            <NeonButton
+              onClick={() => navigate('/dashboard')}
+              size="lg"
+              className="text-xl px-12 py-4 shadow-2xl shadow-neon-green/30"
+            >
+              <ChartBarIcon className="w-6 h-6 mr-2" />
+              Dashboard
+              <ArrowRightIcon className="w-6 h-6 ml-2" />
+            </NeonButton>
+          </motion.div>
+        </div>
+      </motion.header>
+
+      {/* Feature Cards Section */}
+      <section className="py-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <motion.h3
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-3xl font-bold text-center mb-16"
+          >
+            Platform Features
+          </motion.h3>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {features.map((feature, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.2, duration: 0.6 }}
+                className="relative backdrop-blur-xl bg-white/10 border border-white/20 rounded-3xl p-8 hover:bg-white/15 hover:border-white/30 transition-all duration-300 group"
+              >
+                {/* Floating Icon */}
+                <div className="absolute -top-6 left-8">
+                  <div className="w-12 h-12 bg-gradient-to-br from-neon-green to-blue-500 rounded-xl flex items-center justify-center shadow-lg">
+                    <feature.icon className="w-6 h-6 text-gray-900" />
+                  </div>
+                </div>
+
+                {/* Content */}
+                <div className="pt-8">
+                  <h4 className="text-xl font-bold text-white mb-4 group-hover:text-neon-green transition-colors">
+                    {feature.title}
+                  </h4>
+                  <p className="text-gray-300 mb-6 leading-relaxed">
+                    {feature.description}
+                  </p>
+
+                  {/* Tags */}
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {feature.tags.map((tag, tagIndex) => (
+                      <span
+                        key={tagIndex}
+                        className="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Learn More Button */}
+                  <button className="inline-flex items-center px-6 py-2 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full text-white font-medium hover:from-blue-600 hover:to-purple-600 transition-all duration-300">
+                    Learn More
+                    <ArrowRightIcon className="w-4 h-4 ml-2" />
+                  </button>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Tech Stack Section */}
+      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white/5">
+        <div className="max-w-6xl mx-auto">
+          <motion.h3
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-3xl font-bold text-center mb-16"
+          >
+            Tech Stack
+          </motion.h3>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+            {Object.entries(techStack).map(([category, technologies], index) => (
+              <motion.div
+                key={category}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1, duration: 0.6 }}
+                className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-6"
+              >
+                <h4 className="text-lg font-bold text-white mb-4">{category}</h4>
+                <div className="space-y-2">
+                  {technologies.map((tech, techIndex) => (
+                    <div
+                      key={techIndex}
+                      className="px-3 py-2 bg-white/10 rounded-full text-sm text-gray-200 hover:bg-white/20 transition-colors"
+                    >
+                      {tech}
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Team Section */}
+      <section className="py-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <motion.h3
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-3xl font-bold text-center mb-16"
+          >
+            Meet Our Team
+          </motion.h3>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {team.map((member, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1, duration: 0.6 }}
+                className="text-center"
+              >
+                <div className="w-24 h-24 bg-gradient-to-br from-neon-green via-blue-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span className="text-2xl font-bold text-gray-900">{member.initials}</span>
+                </div>
+                <h4 className="text-lg font-semibold text-white mb-2">{member.role}</h4>
+                <button className="inline-flex items-center px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg text-sm text-gray-300 transition-colors">
+                  <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                  </svg>
+                  GitHub
+                </button>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="flex flex-wrap justify-center items-center gap-6 mb-8"
+          >
+            <div className="flex items-center px-4 py-2 bg-green-500/20 border border-green-500/30 rounded-full">
+              <RocketLaunchIcon className="w-5 h-5 text-green-400 mr-2" />
+              <span className="text-green-400 font-medium">MVP Ready</span>
+            </div>
+            <div className="flex items-center px-4 py-2 bg-blue-500/20 border border-blue-500/30 rounded-full">
+              <FolderIcon className="w-5 h-5 text-blue-400 mr-2" />
+              <span className="text-blue-400 font-medium">Local Storage</span>
+            </div>
+            <div className="flex items-center px-4 py-2 bg-purple-500/20 border border-purple-500/30 rounded-full">
+              <ShieldExclamationIcon className="w-5 h-5 text-purple-400 mr-2" />
+              <span className="text-purple-400 font-medium">Blockchain Ready</span>
+            </div>
+          </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ delay: 0.3, duration: 0.6 }}
+            className="text-center text-gray-400 text-lg"
+          >
+            Experience the future of secure document management with Web3 technology
+          </motion.p>
+        </div>
+      </footer>
+    </div>
+  )
+}
+
+export default Landing
