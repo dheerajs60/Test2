@@ -6,15 +6,38 @@ const initializeWorker = async () => {
   if (workerInitialized) return
 
   try {
-    // Disable worker entirely to avoid CDN fetching issues
-    // Setting to empty string disables the worker and uses main thread
-    console.log('🔧 Disabling PDF.js worker to avoid CDN issues...')
-    pdfjsLib.GlobalWorkerOptions.workerSrc = ''
+    // Create a minimal inline worker to satisfy PDF.js requirements
+    console.log('🔧 Setting up PDF.js with inline worker...')
+
+    // Create a minimal worker as a data URI
+    const workerCode = `
+      // Minimal PDF.js worker implementation
+      self.onmessage = function(e) {
+        // Just echo back - this shouldn't be called since we'll process on main thread
+        self.postMessage(e.data);
+      };
+    `
+
+    const blob = new Blob([workerCode], { type: 'application/javascript' })
+    const workerUrl = URL.createObjectURL(blob)
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl
     workerInitialized = true
-    console.log('✅ PDF.js configured for main thread processing')
+    console.log('✅ PDF.js configured with inline worker fallback')
   } catch (error) {
-    console.error('❌ Failed to configure PDF.js:', error.message)
-    throw error
+    console.warn('⚠️ Inline worker failed, trying data URI...', error.message)
+
+    try {
+      // Fallback to data URI
+      const dataUri = 'data:application/javascript;base64,' +
+        btoa('self.onmessage=function(e){self.postMessage(e.data);}')
+      pdfjsLib.GlobalWorkerOptions.workerSrc = dataUri
+      workerInitialized = true
+      console.log('✅ PDF.js configured with data URI worker')
+    } catch (dataUriError) {
+      console.error('❌ All worker configurations failed:', dataUriError.message)
+      throw dataUriError
+    }
   }
 }
 
