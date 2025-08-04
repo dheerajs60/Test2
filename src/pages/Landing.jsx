@@ -111,7 +111,7 @@ const Landing = ({ onNavigateToDashboard }) => {
             <span>Secure</span>
             <span className="text-purple-400">•</span>
             <span>Intelligent</span>
-            <span className="text-purple-400">��</span>
+            <span className="text-purple-400">•</span>
             <span>Verifiable</span>
             <span className="text-purple-400">•</span>
             <span>Decentralized</span>
@@ -143,11 +143,11 @@ const Landing = ({ onNavigateToDashboard }) => {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 whileHover={{
-                  y: -5,
-                  boxShadow: "0 20px 40px rgba(147, 51, 234, 0.3)"
+                  y: -3,
+                  boxShadow: "0 15px 35px rgba(99, 102, 241, 0.2)"
                 }}
                 transition={{ delay: index * 0.1, duration: 0.6 }}
-                className="relative backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 hover:border-purple-500/30 transition-all duration-300 group overflow-hidden"
+                className="relative backdrop-blur-xl bg-slate-800/40 border border-slate-700/50 rounded-xl p-6 hover:bg-slate-800/60 hover:border-indigo-500/40 transition-all duration-300 group overflow-hidden"
               >
                 {/* Floating Particles */}
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
