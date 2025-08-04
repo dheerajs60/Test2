@@ -617,13 +617,10 @@ I'll analyze your documents and provide intelligent responses just like ChatGPT!
                   <div className="text-center max-w-md">
                     <SparklesIcon className="w-16 h-16 text-neon-green mx-auto mb-4" />
                     <h3 className="text-xl font-semibold text-white mb-2">
-                      AI Document Assistant
+                      ChatGPT for Documents
                     </h3>
                     <p className="text-gray-400 mb-6">
-                      {selectedDocument 
-                        ? `Ready to analyze "${selectedDocument.fileName}". Ask me anything about this document!`
-                        : 'Select a document from the sidebar to start a conversation.'
-                      }
+                      Starting AI conversation... I'll automatically analyze your documents and answer any questions you have!
                     </p>
                     
 
