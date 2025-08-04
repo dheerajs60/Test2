@@ -7,7 +7,7 @@ class AIDocumentService {
   constructor() {
     this.conversationContext = new Map()
     this.documentCache = new Map()
-    this.apiKey = import.meta.env.VITE_GOOGLE_AI_API_KEY || 'AIzaSyBJ_JUDbRQ4YUBvVZY0N6baICWNg8521ag'
+    this.apiKey = import.meta.env.VITE_GOOGLE_AI_API_KEY || 'AIzaSyDy6rVwOkUvrEQ02wkCVKhnMiU5kDLwedI'
     this.baseURL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent'
   }
 
