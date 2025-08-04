@@ -134,57 +134,41 @@ const Landing = ({ onNavigateToDashboard }) => {
       </motion.header>
 
       {/* Feature Cards Section */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8">
+      <section className="py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
-          <motion.h3
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-3xl font-bold text-center mb-16"
-          >
-            Platform Features
-          </motion.h3>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {features.map((feature, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.2, duration: 0.6 }}
-                className="relative backdrop-blur-xl bg-white/10 border border-white/20 rounded-3xl p-8 hover:bg-white/15 hover:border-white/30 transition-all duration-300 group"
+                transition={{ delay: index * 0.1, duration: 0.6 }}
+                className="relative backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 hover:border-white/20 transition-all duration-300 group"
               >
                 {/* Floating Icon */}
-                <div className="absolute -top-6 left-8">
-                  <div className="w-12 h-12 bg-gradient-to-br from-neon-green to-blue-500 rounded-xl flex items-center justify-center shadow-lg">
-                    <feature.icon className="w-6 h-6 text-gray-900" />
+                <div className="absolute -top-4 left-6">
+                  <div className={`w-12 h-12 bg-gradient-to-br ${feature.iconBg} rounded-xl flex items-center justify-center shadow-lg`}>
+                    <feature.icon className="w-6 h-6 text-white" />
                   </div>
                 </div>
 
+                {/* Illustration Area */}
+                <div className="float-right w-24 h-16 bg-purple-500/20 rounded-lg flex items-center justify-center mb-4">
+                  <span className="text-xs text-purple-300">{feature.illustration}</span>
+                </div>
+
                 {/* Content */}
-                <div className="pt-8">
-                  <h4 className="text-xl font-bold text-white mb-4 group-hover:text-neon-green transition-colors">
-                    {feature.title}
+                <div className="pt-8 clear-both">
+                  <h4 className="text-lg font-bold text-white mb-3 group-hover:text-purple-300 transition-colors">
+                    📄 {feature.title}
                   </h4>
-                  <p className="text-gray-300 mb-6 leading-relaxed">
+                  <p className="text-gray-300 mb-4 text-sm leading-relaxed">
                     {feature.description}
                   </p>
 
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {feature.tags.map((tag, tagIndex) => (
-                      <span
-                        key={tagIndex}
-                        className="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Learn More Button */}
-                  <button className="inline-flex items-center px-6 py-2 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full text-white font-medium hover:from-blue-600 hover:to-purple-600 transition-all duration-300">
-                    Learn More
+                  {/* Try This Feature Button */}
+                  <button className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-purple-500 to-blue-500 rounded-lg text-white text-sm font-medium hover:from-purple-600 hover:to-blue-600 transition-all duration-300">
+                    {feature.buttonText}
                     <ArrowRightIcon className="w-4 h-4 ml-2" />
                   </button>
                 </div>
