@@ -214,16 +214,25 @@ const Landing = ({ onNavigateToDashboard }) => {
       </section>
 
       {/* Tech Stack Section */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white/5">
+      <section className="py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <motion.h3
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-3xl font-bold text-center mb-16"
+            className="text-3xl font-bold text-center mb-4 text-purple-300"
           >
             Tech Stack
           </motion.h3>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.6 }}
+            className="text-center text-gray-400 mb-12"
+          >
+            Built with cutting-edge technologies for optimal performance and security
+          </motion.p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
             {Object.entries(techStack).map(([category, technologies], index) => (
@@ -232,14 +241,24 @@ const Landing = ({ onNavigateToDashboard }) => {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1, duration: 0.6 }}
-                className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-6"
+                className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all duration-300"
               >
-                <h4 className="text-lg font-bold text-white mb-4">{category}</h4>
+                <div className="flex items-center mb-4">
+                  <div className="w-8 h-8 bg-gradient-to-br from-purple-500 to-blue-500 rounded-lg flex items-center justify-center mr-3">
+                    <span className="text-white text-sm font-bold">
+                      {category === 'Frontend' ? '💻' :
+                       category === 'Backend' ? '⚙️' :
+                       category === 'AI/NLP' ? '🧠' :
+                       category === 'Blockchain' ? '⛓️' : '💾'}
+                    </span>
+                  </div>
+                  <h4 className="text-lg font-bold text-white">{category}</h4>
+                </div>
                 <div className="space-y-2">
                   {technologies.map((tech, techIndex) => (
                     <div
                       key={techIndex}
-                      className="px-3 py-2 bg-white/10 rounded-full text-sm text-gray-200 hover:bg-white/20 transition-colors"
+                      className="px-3 py-2 bg-purple-500/10 border border-purple-500/20 rounded-full text-sm text-purple-200 hover:bg-purple-500/20 transition-colors text-center"
                     >
                       {tech}
                     </div>
