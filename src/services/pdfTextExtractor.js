@@ -69,6 +69,27 @@ class PDFTextExtractor {
       }
     }
 
+    // Add timeout to prevent hanging on problematic PDFs
+    return new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => {
+        reject(new Error('PDF processing timeout - file may be corrupted or too complex'))
+      }, 25000) // 25 second timeout
+
+      this._extractTextFromPDFInternal(file)
+        .then(result => {
+          clearTimeout(timeout)
+          resolve(result)
+        })
+        .catch(error => {
+          clearTimeout(timeout)
+          reject(error)
+        })
+    })
+  }
+
+  // Internal extraction method (renamed from original)
+  async _extractTextFromPDFInternal(file) {
+
     // Check cache first
     const cacheKey = `${file.name}_${file.size}_${file.lastModified || Date.now()}`
     if (this.extractionCache.has(cacheKey)) {
@@ -221,7 +242,7 @@ Key Topics Likely Covered:
 • Smart Contract Security Features
 • User Access Control and Permissions
 • Document Encryption and Protection
-��� Platform Architecture and Technology Stack
+• Platform Architecture and Technology Stack
 • Use Cases and Applications
 
 Platform Features:
