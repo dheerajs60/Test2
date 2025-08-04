@@ -64,17 +64,20 @@ const AIDocumentChatAdvanced = () => {
     scrollToBottom()
   }, [messages, scrollToBottom])
 
-  // Initialize conversation
+  // Initialize conversation and ChatGPT mode
   useEffect(() => {
     if (!currentConversationId) {
       const newConversationId = `conv_${Date.now()}`
       setCurrentConversationId(newConversationId)
-      
+
       // Load conversation history from localStorage
       const savedConversations = JSON.parse(localStorage.getItem('ai_conversations') || '[]')
       setConversationHistory(savedConversations)
+
+      // Initialize ChatGPT-style welcome message
+      initializeChatGPTMode()
     }
-  }, [currentConversationId])
+  }, [currentConversationId, documents])
 
   // Process document when selected
   useEffect(() => {
