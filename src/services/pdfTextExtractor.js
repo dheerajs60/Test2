@@ -1,25 +1,58 @@
 import * as pdfjsLib from 'pdfjs-dist'
 
-// Configure PDF.js worker - try multiple CDN sources for reliability
+// Configure PDF.js worker with multiple fallback strategies
 const workerSources = [
-  `//cdnjs.cloudflare.com/ajax/libs/pdf.js/5.4.54/pdf.worker.min.js`,
-  `//unpkg.com/pdfjs-dist@5.4.54/build/pdf.worker.min.js`,
-  `//cdn.jsdelivr.net/npm/pdfjs-dist@5.4.54/build/pdf.worker.min.js`
+  // Try bundled worker first (most reliable)
+  `${window.location.origin}/node_modules/pdfjs-dist/build/pdf.worker.min.js`,
+  // Fallback to various CDNs with different protocols
+  `https://unpkg.com/pdfjs-dist@4.4.168/build/pdf.worker.min.js`,
+  `https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.worker.min.js`,
+  `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.js`,
+  // Protocol-relative fallbacks
+  `//unpkg.com/pdfjs-dist@4.4.168/build/pdf.worker.min.js`,
+  `//cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.worker.min.js`
 ]
 
 let workerInitialized = false
+let currentWorkerIndex = 0
 
-const initializeWorker = () => {
+const initializeWorker = async () => {
   if (workerInitialized) return
 
-  // Try to set worker source
-  try {
-    pdfjsLib.GlobalWorkerOptions.workerSrc = workerSources[0]
-    workerInitialized = true
-    console.log('✅ PDF.js worker initialized')
-  } catch (error) {
-    console.warn('⚠️ PDF.js worker initialization failed:', error)
+  // Try each worker source until one works
+  for (let i = currentWorkerIndex; i < workerSources.length; i++) {
+    try {
+      const workerSrc = workerSources[i]
+      console.log(`🔧 Trying PDF.js worker source ${i + 1}/${workerSources.length}:`, workerSrc)
+
+      // Test if worker source is accessible
+      if (workerSrc.startsWith('http')) {
+        try {
+          const response = await fetch(workerSrc, { method: 'HEAD' })
+          if (!response.ok) {
+            console.warn(`⚠️ Worker source ${i + 1} not accessible:`, response.status)
+            continue
+          }
+        } catch (fetchError) {
+          console.warn(`⚠️ Worker source ${i + 1} fetch failed:`, fetchError.message)
+          continue
+        }
+      }
+
+      pdfjsLib.GlobalWorkerOptions.workerSrc = workerSrc
+      currentWorkerIndex = i
+      workerInitialized = true
+      console.log('✅ PDF.js worker initialized with source:', workerSrc)
+      return
+    } catch (error) {
+      console.warn(`⚠️ PDF.js worker source ${i + 1} failed:`, error.message)
+    }
   }
+
+  // If all worker sources fail, try without worker (synchronous mode)
+  console.warn('⚠️ All worker sources failed, falling back to synchronous mode')
+  pdfjsLib.GlobalWorkerOptions.workerSrc = null
+  workerInitialized = true
 }
 
 class PDFTextExtractor {
