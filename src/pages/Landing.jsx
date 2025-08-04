@@ -178,6 +178,41 @@ const Landing = ({ onNavigateToDashboard }) => {
         </div>
       </section>
 
+      {/* About SecureX Section */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto text-center">
+          <motion.h3
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-3xl font-bold text-purple-300 mb-12"
+          >
+            About SecureX
+          </motion.h3>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.6 }}
+            className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-8"
+          >
+            <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-blue-500 rounded-full flex items-center justify-center mx-auto mb-6">
+              <DocumentTextIcon className="w-8 h-8 text-white" />
+            </div>
+
+            <h4 className="text-2xl font-bold text-white mb-4">
+              Revolutionary Document Intelligence
+            </h4>
+
+            <p className="text-gray-300 text-lg leading-relaxed max-w-2xl mx-auto">
+              SecureX is an AI-powered, blockchain-secured document vault that summarizes, encrypts, and
+              stores your files with complete control and transparency. It's the smarter, decentralized
+              alternative to Google Drive + ChatGPT.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Tech Stack Section */}
       <section className="py-24 px-4 sm:px-6 lg:px-8 bg-white/5">
         <div className="max-w-6xl mx-auto">
