@@ -42,8 +42,19 @@ class PDFTextExtractor {
 
   // Extract full text content from PDF file
   async extractTextFromPDF(file) {
-    if (!this.isReady) {
-      throw new Error('PDF.js not initialized')
+    if (!this.isInitialized) {
+      // Try to initialize if not ready
+      await this.initializePDFJS()
+      if (!this.isInitialized) {
+        throw new Error('PDF.js could not be initialized')
+      }
+    }
+
+    // Check cache first
+    const cacheKey = `${file.name}_${file.size}_${file.lastModified || Date.now()}`
+    if (this.extractionCache.has(cacheKey)) {
+      console.log('📦 Using cached PDF extraction for:', file.name)
+      return this.extractionCache.get(cacheKey)
     }
 
     try {
