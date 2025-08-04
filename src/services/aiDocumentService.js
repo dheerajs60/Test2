@@ -518,6 +518,12 @@ Suggested Questions (return as numbered list):`
     }
   }
 
+  // Create intelligent PDF placeholder with inferred content
+  createIntelligentPDFPlaceholder(document) {
+    console.log('🎯 Creating intelligent PDF placeholder for:', document.fileName)
+    return this.generatePDFContentFromMetadata(document)
+  }
+
   // Create placeholders for different error scenarios
   createPDFPlaceholder(document, error) {
     return `PDF Document: ${document.fileName}
