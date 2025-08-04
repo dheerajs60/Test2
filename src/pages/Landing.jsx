@@ -147,7 +147,7 @@ const Landing = ({ onNavigateToDashboard }) => {
                   boxShadow: "0 15px 35px rgba(99, 102, 241, 0.2)"
                 }}
                 transition={{ delay: index * 0.1, duration: 0.6 }}
-                className="relative backdrop-blur-xl bg-slate-800/40 border border-slate-700/50 rounded-xl p-6 hover:bg-slate-800/60 hover:border-indigo-500/40 transition-all duration-300 group overflow-hidden"
+                className="relative backdrop-blur-xl bg-slate-800/40 border border-slate-700/50 rounded-xl pt-8 px-6 pb-6 hover:bg-slate-800/60 hover:border-indigo-500/40 transition-all duration-300 group overflow-hidden"
               >
                 {/* Floating Particles */}
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
