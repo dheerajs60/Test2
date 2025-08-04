@@ -86,6 +86,59 @@ const AIDocumentChatAdvanced = () => {
     }
   }, [selectedDocument])
 
+  // Initialize ChatGPT-style conversation
+  const initializeChatGPTMode = async () => {
+    try {
+      console.log('🤖 Initializing ChatGPT-style document chat...')
+
+      // Get all available documents
+      const availableDocs = documents.filter(doc => doc.status === 'completed')
+
+      if (availableDocs.length > 0) {
+        const welcomeMessage = {
+          id: `ai_${Date.now()}`,
+          type: 'ai',
+          text: `Hello! I'm your AI document assistant. I have access to ${availableDocs.length} document${availableDocs.length > 1 ? 's' : ''} in your collection:
+
+${availableDocs.map(doc => `• ${doc.fileName}`).join('\n')}
+
+You can ask me to:
+• **Summarize** any document or all documents
+• **Explain** specific concepts or content
+• **Analyze** document content and extract insights
+• **Answer questions** about your documents
+• **Compare** multiple documents
+
+Just ask me anything - I'll automatically find and use the most relevant documents to answer your questions!`,
+          timestamp: new Date().toLocaleTimeString()
+        }
+        setMessages([welcomeMessage])
+      } else {
+        const noDocsMessage = {
+          id: `ai_${Date.now()}`,
+          type: 'ai',
+          text: `Hello! I'm your AI document assistant. I don't see any documents in your collection yet.
+
+To get started:
+1. Upload documents using the Upload page
+2. Come back here and ask me questions like:
+   - "Summarize my documents"
+   - "What is this document about?"
+   - "Explain the key points"
+
+I'll analyze your documents and provide intelligent responses just like ChatGPT!`,
+          timestamp: new Date().toLocaleTimeString()
+        }
+        setMessages([noDocsMessage])
+      }
+
+      setProcessingStatus('completed')
+    } catch (error) {
+      console.error('❌ Error initializing chat:', error)
+      setProcessingStatus('error')
+    }
+  }
+
   // Process document content and extract insights
   const processSelectedDocument = async (document) => {
     setProcessingStatus('processing')
