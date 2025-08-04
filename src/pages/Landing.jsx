@@ -18,27 +18,35 @@ const Landing = ({ onNavigateToDashboard }) => {
   const features = [
     {
       icon: SparklesIcon,
+      iconBg: "from-purple-500 to-pink-500",
       title: "AI-Powered Document Summarization",
-      description: "Intelligent analysis and extraction of key insights from your documents using advanced AI models.",
-      tags: ["AI Processing", "NLP", "SUMMARY"]
+      description: "Instantly generates human-like summaries and key insights from any uploaded document in seconds, not using LLMs.",
+      buttonText: "Try This Feature",
+      illustration: "AI Processing..."
     },
     {
       icon: ShieldCheckIcon,
+      iconBg: "from-blue-500 to-purple-500",
       title: "Blockchain-Based Document Verification",
-      description: "Immutable proof of authenticity with cryptographic verification on the blockchain.",
-      tags: ["HASH:", "VERIFY", "SECURE"]
+      description: "Every uploaded document's fingerprint (hash) is securely logged on the blockchain to ensure it's tamper-proof and verifiable anytime.",
+      buttonText: "Try This Feature",
+      illustration: "Hash: 0x4A7B..."
     },
     {
       icon: CloudArrowUpIcon,
+      iconBg: "from-teal-500 to-blue-500",
       title: "Upload & Store with Proof-of-Integrity",
-      description: "Secure file storage with cryptographic proof and distributed backup systems.",
-      tags: ["IPFS", "UPLOAD", "PROOF"]
+      description: "Users can upload documents (currently stored locally for MVP) with a unique ID and hash protected for security verification.",
+      buttonText: "Try This Feature",
+      illustration: "Proof validated"
     },
     {
       icon: ChartBarIcon,
+      iconBg: "from-indigo-500 to-purple-500",
       title: "Intelligent Dashboard",
-      description: "Comprehensive analytics and management interface for all your document operations.",
-      tags: ["Dashboard", "STATS", "MANAGE"]
+      description: "Clean, modern UI to view, search, and manage uploaded documents along with verification status and summarized content.",
+      buttonText: "Try This Feature",
+      illustration: "Dashboard view"
     }
   ]
 
