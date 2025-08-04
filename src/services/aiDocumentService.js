@@ -733,7 +733,171 @@ Key Points (return as numbered list):`
     }
   }
 
-  // Suggested questions functionality removed per user request
+  // ChatGPT-like conversation method with auto-document discovery
+  async chatWithDocuments(message, conversationHistory = [], availableDocuments = []) {
+    try {
+      console.log('🤖 ChatGPT-style conversation started:', message)
+
+      // Auto-discover relevant documents for the query
+      const relevantDocuments = await this.findRelevantDocuments(message, availableDocuments)
+
+      // Build conversation context
+      const conversationContext = this.buildConversationContext(conversationHistory)
+
+      // Extract content from relevant documents
+      let documentContext = ''
+      for (const doc of relevantDocuments) {
+        const content = await this.extractDocumentContent(doc)
+        if (content && content.length > 100) {
+          documentContext += `\n\n=== Document: ${doc.fileName} ===\n${content.substring(0, 3000)}`
+        }
+      }
+
+      // Handle different types of queries
+      let prompt = this.buildChatPrompt(message, documentContext, conversationContext)
+
+      // Get AI response
+      const response = await this.callGeminiAPI(prompt)
+
+      // Format response with sources if using documents
+      if (relevantDocuments.length > 0) {
+        const sources = relevantDocuments.map(doc => doc.fileName).join(', ')
+        return {
+          response: response,
+          sources: sources,
+          documentsUsed: relevantDocuments.length,
+          hasDocuments: true
+        }
+      }
+
+      return {
+        response: response,
+        sources: null,
+        documentsUsed: 0,
+        hasDocuments: false
+      }
+
+    } catch (error) {
+      console.error('❌ ChatGPT conversation error:', error)
+      return {
+        response: "I apologize, but I encountered an error while processing your request. Please try rephrasing your question or check your internet connection.",
+        sources: null,
+        documentsUsed: 0,
+        hasDocuments: false,
+        error: true
+      }
+    }
+  }
+
+  // Find documents relevant to the user's query
+  async findRelevantDocuments(query, availableDocuments) {
+    if (!availableDocuments || availableDocuments.length === 0) {
+      return []
+    }
+
+    // Simple keyword matching for now (can be enhanced with embeddings later)
+    const queryLower = query.toLowerCase()
+    const relevantDocs = []
+
+    // Check if query is asking about specific documents
+    for (const doc of availableDocuments) {
+      const fileName = doc.fileName.toLowerCase()
+
+      // Direct file name mention
+      if (queryLower.includes(fileName.split('.')[0]) || fileName.includes(queryLower.split(' ')[0])) {
+        relevantDocs.push(doc)
+        continue
+      }
+
+      // General document queries - include all documents
+      if (this.isGeneralDocumentQuery(query)) {
+        relevantDocs.push(doc)
+      }
+    }
+
+    // If no specific documents found but user is asking about documents, include all
+    if (relevantDocs.length === 0 && this.seemsToNeedDocuments(query)) {
+      return availableDocuments.slice(0, 3) // Limit to first 3 documents
+    }
+
+    return relevantDocs.slice(0, 5) // Limit to 5 documents max
+  }
+
+  // Check if query is asking about documents in general
+  isGeneralDocumentQuery(query) {
+    const documentKeywords = [
+      'summarize', 'summary', 'what is', 'explain', 'describe', 'analyze',
+      'document', 'file', 'content', 'tell me about', 'overview'
+    ]
+
+    const queryLower = query.toLowerCase()
+    return documentKeywords.some(keyword => queryLower.includes(keyword))
+  }
+
+  // Check if query seems to need document context
+  seemsToNeedDocuments(query) {
+    const needsDocContext = [
+      'what', 'how', 'why', 'explain', 'describe', 'summarize', 'analyze',
+      'tell me', 'what does', 'what is', 'show me'
+    ]
+
+    const queryLower = query.toLowerCase()
+    return needsDocContext.some(phrase => queryLower.includes(phrase))
+  }
+
+  // Build conversation context from history
+  buildConversationContext(history) {
+    if (!history || history.length === 0) return ''
+
+    const recentHistory = history.slice(-6) // Last 6 messages for context
+    let context = '\n\nConversation History:\n'
+
+    for (const msg of recentHistory) {
+      context += `${msg.type === 'user' ? 'User' : 'Assistant'}: ${msg.content.substring(0, 500)}\n`
+    }
+
+    return context
+  }
+
+  // Build comprehensive chat prompt
+  buildChatPrompt(userMessage, documentContext, conversationContext) {
+    let prompt = `You are an intelligent AI assistant specialized in document analysis and conversation. You can help users understand, analyze, and extract insights from their documents.
+
+User's Question: "${userMessage}"`
+
+    if (documentContext && documentContext.length > 100) {
+      prompt += `
+
+Available Document Content:${documentContext}
+
+Instructions:
+- Answer the user's question based on the document content provided
+- If asked to summarize, provide a clear and comprehensive summary
+- If asked to explain, break down complex concepts
+- If asked "what is this", describe the document's purpose and key content
+- Always be helpful and provide specific details from the documents
+- If the answer isn't in the documents, say so and provide general guidance
+- Keep responses conversational and easy to understand`
+    } else {
+      prompt += `
+
+No specific documents are available for this query. Please provide helpful general information about the topic or guide the user to upload relevant documents if needed.
+
+Instructions:
+- Provide helpful general information
+- If the user is asking about documents, suggest they upload relevant files
+- Be conversational and supportive
+- Offer to help once they have documents uploaded`
+    }
+
+    if (conversationContext) {
+      prompt += conversationContext
+    }
+
+    prompt += '\n\nProvide a helpful, detailed response:'
+
+    return prompt
+  }
 
   // Create intelligent PDF placeholder with inferred content
   createIntelligentPDFPlaceholder(document) {
