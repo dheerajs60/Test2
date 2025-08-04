@@ -1,6 +1,7 @@
 import googleAIService from './googleAIService'
 import pdfTextExtractor from './pdfTextExtractor'
 import { ipfsService } from './ipfsService'
+import pdfContentInjector from './pdfContentInjector'
 
 class AIDocumentService {
   constructor() {
