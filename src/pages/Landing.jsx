@@ -216,10 +216,95 @@ const Landing = ({ onNavigateToDashboard }) => {
                   </motion.div>
                 </div>
 
-                {/* Illustration Area */}
-                <div className="float-right w-24 h-16 bg-purple-500/20 rounded-lg flex items-center justify-center mb-4">
-                  <span className="text-xs text-purple-300">{feature.illustration}</span>
-                </div>
+                {/* Animated Illustration Area */}
+                <motion.div
+                  className="float-right w-24 h-16 bg-purple-500/20 rounded-lg flex items-center justify-center mb-4 border border-purple-500/30"
+                  whileHover={{ scale: 1.05 }}
+                  animate={{
+                    boxShadow: [
+                      "0 0 10px rgba(147, 51, 234, 0.3)",
+                      "0 0 20px rgba(147, 51, 234, 0.5)",
+                      "0 0 10px rgba(147, 51, 234, 0.3)"
+                    ]
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                    ease: "easeInOut"
+                  }}
+                >
+                  {/* Custom animated content for each illustration */}
+                  {index === 0 && (
+                    <motion.div
+                      animate={{ opacity: [0.5, 1, 0.5] }}
+                      transition={{ duration: 1.5, repeat: Infinity }}
+                      className="text-xs text-purple-300 text-center"
+                    >
+                      <div>AI Processing...</div>
+                      <motion.div
+                        animate={{ width: ["20%", "80%", "100%", "20%"] }}
+                        transition={{ duration: 3, repeat: Infinity }}
+                        className="h-1 bg-purple-400 rounded mt-1"
+                      />
+                    </motion.div>
+                  )}
+                  {index === 1 && (
+                    <motion.div
+                      animate={{
+                        color: ["#a855f7", "#10b981", "#a855f7"]
+                      }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                      className="text-xs text-center"
+                    >
+                      <div>Hash: 0x4A7B...</div>
+                      <motion.div
+                        animate={{ scale: [1, 1.2, 1] }}
+                        transition={{ duration: 1, repeat: Infinity }}
+                        className="text-green-400 mt-1"
+                      >
+                        ✓ Verified
+                      </motion.div>
+                    </motion.div>
+                  )}
+                  {index === 2 && (
+                    <motion.div className="text-xs text-purple-300 text-center">
+                      <motion.div
+                        animate={{ y: [0, -2, 0] }}
+                        transition={{ duration: 1.5, repeat: Infinity }}
+                      >
+                        ⬆️ Upload
+                      </motion.div>
+                      <motion.div
+                        animate={{ opacity: [0, 1, 0] }}
+                        transition={{ duration: 2, repeat: Infinity }}
+                        className="text-green-400 mt-1"
+                      >
+                        Proof validated
+                      </motion.div>
+                    </motion.div>
+                  )}
+                  {index === 3 && (
+                    <motion.div className="text-xs text-purple-300 text-center">
+                      <div className="flex space-x-1 justify-center">
+                        {[1, 2, 3].map((bar) => (
+                          <motion.div
+                            key={bar}
+                            animate={{
+                              height: ["8px", "16px", "12px", "8px"]
+                            }}
+                            transition={{
+                              duration: 1.5,
+                              repeat: Infinity,
+                              delay: bar * 0.2
+                            }}
+                            className="w-2 bg-purple-400 rounded"
+                          />
+                        ))}
+                      </div>
+                      <div className="mt-1">Dashboard</div>
+                    </motion.div>
+                  )}
+                </motion.div>
 
                 {/* Content */}
                 <div className="pt-8 clear-both">
@@ -313,7 +398,7 @@ const Landing = ({ onNavigateToDashboard }) => {
                       {category === 'Frontend' ? '💻' :
                        category === 'Backend' ? '⚙️' :
                        category === 'AI/NLP' ? '🧠' :
-                       category === 'Blockchain' ? '⛓️' : '💾'}
+                       category === 'Blockchain' ? '⛓️' : '���'}
                     </span>
                   </div>
                   <h4 className="text-lg font-bold text-white">{category}</h4>
