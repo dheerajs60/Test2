@@ -73,7 +73,7 @@ class PDFTextExtractor {
     return new Promise((resolve, reject) => {
       const timeout = setTimeout(() => {
         reject(new Error('PDF processing timeout - file may be corrupted or too complex'))
-      }, 25000) // 25 second timeout
+      }, 12000) // 12 second timeout
 
       this._extractTextFromPDFInternal(file)
         .then(result => {
