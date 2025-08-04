@@ -224,11 +224,7 @@ const AIDocumentChatAdvanced = () => {
     }
   }
 
-  // Handle suggested question click
-  const handleSuggestedQuestion = (question) => {
-    setInputMessage(question.replace(/^\d+\.\s*/, '').replace(/^-\s*/, ''))
-    inputRef.current?.focus()
-  }
+  // Suggested questions functionality removed per user request
 
   // Save conversation to localStorage
   const saveConversation = (currentMessages) => {
