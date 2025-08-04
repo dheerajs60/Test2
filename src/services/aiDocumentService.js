@@ -25,17 +25,30 @@ class AIDocumentService {
       const fileExtension = document.fileName.split('.').pop()?.toLowerCase()
 
       if (fileExtension === 'pdf') {
-        // Handle PDF files with PDF.js
-        if (file) {
-          const pdfResult = await pdfTextExtractor.extractTextFromPDF(file)
-          if (pdfResult.success) {
-            extractedContent = pdfResult.extractedText
-          } else {
-            extractedContent = this.createPDFPlaceholder(document, pdfResult.error)
+        // Handle PDF files - try multiple methods
+        console.log('🔍 Processing PDF document:', document.fileName)
+
+        // Method 1: Check for stored PDF content first
+        extractedContent = await this.getStoredPDFContent(document)
+
+        if (!extractedContent) {
+          // Method 2: Try to process uploaded file if available
+          if (file) {
+            const pdfResult = await pdfTextExtractor.extractTextFromPDF(file)
+            if (pdfResult.success) {
+              extractedContent = pdfResult.extractedText
+            }
           }
-        } else {
-          // Try to fetch PDF from IPFS and process
+        }
+
+        if (!extractedContent) {
+          // Method 3: Try to fetch from IPFS and process
           extractedContent = await this.fetchAndProcessPDFFromIPFS(document)
+        }
+
+        if (!extractedContent) {
+          // Method 4: Create a reasonable placeholder with available info
+          extractedContent = this.createIntelligentPDFPlaceholder(document)
         }
       } else {
         // Handle other document types
