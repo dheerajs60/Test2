@@ -48,7 +48,7 @@ class PDFProcessingInterceptor {
     console.log('📄 Starting PDF content processing for:', file.name)
     
     try {
-      // Extract text using PDF.js
+      // Extract text using PDF.js with timeout handling
       const extractionResult = await pdfTextExtractor.extractTextFromPDF(file)
       
       if (extractionResult.success) {
