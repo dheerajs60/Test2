@@ -111,7 +111,7 @@ const Landing = ({ onNavigateToDashboard }) => {
             <span>Secure</span>
             <span className="text-purple-400">•</span>
             <span>Intelligent</span>
-            <span className="text-purple-400">•</span>
+            <span className="text-purple-400">��</span>
             <span>Verifiable</span>
             <span className="text-purple-400">•</span>
             <span>Decentralized</span>
@@ -397,12 +397,21 @@ const Landing = ({ onNavigateToDashboard }) => {
 
                   {/* Try This Feature Button */}
                   <motion.button
-                    className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-purple-500 to-blue-500 rounded-lg text-white text-sm font-medium transition-all duration-300 relative overflow-hidden"
-                    whileHover={{
-                      scale: 1.05,
-                      boxShadow: "0 0 20px rgba(147, 51, 234, 0.6)"
+                    className="inline-flex items-center px-4 py-2 rounded-lg text-white text-sm font-medium transition-all duration-300 relative overflow-hidden border"
+                    style={{
+                      background: index === 0 ? 'linear-gradient(135deg, #6366f1, #8b5cf6)' :
+                                 index === 1 ? 'linear-gradient(135deg, #8b5cf6, #a855f7)' :
+                                 index === 2 ? 'linear-gradient(135deg, #0891b2, #06b6d4)' : 'linear-gradient(135deg, #6366f1, #8b5cf6)',
+                      borderColor: index === 0 ? '#8b5cf6' :
+                                  index === 1 ? '#a855f7' :
+                                  index === 2 ? '#06b6d4' : '#8b5cf6'
                     }}
-                    whileTap={{ scale: 0.95 }}
+                    whileHover={{
+                      scale: 1.02,
+                      y: -1,
+                      boxShadow: "0 4px 20px rgba(139, 92, 246, 0.4)"
+                    }}
+                    whileTap={{ scale: 0.98 }}
                   >
                     {/* Animated background shine effect */}
                     <motion.div
@@ -411,16 +420,16 @@ const Landing = ({ onNavigateToDashboard }) => {
                         x: ["-100%", "100%"]
                       }}
                       transition={{
-                        duration: 2,
+                        duration: 3,
                         repeat: Infinity,
-                        repeatDelay: 3,
+                        repeatDelay: 4,
                         ease: "easeInOut"
                       }}
                     />
                     <span className="relative z-10">{feature.buttonText}</span>
                     <motion.div
-                      animate={{ x: [0, 3, 0] }}
-                      transition={{ duration: 1.5, repeat: Infinity }}
+                      animate={{ x: [0, 2, 0] }}
+                      transition={{ duration: 2, repeat: Infinity }}
                       className="relative z-10"
                     >
                       <ArrowRightIcon className="w-4 h-4 ml-2" />
