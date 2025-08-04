@@ -93,22 +93,8 @@ const AIDocumentChatAdvanced = () => {
     try {
       console.log('🔍 Processing document:', document.fileName)
       
-      // Extract document content
-      let content = ''
-      
-      if (document.fileName.toLowerCase().endsWith('.pdf')) {
-        // Handle PDF files
-        const file = await reconstructFileFromMetadata(document)
-        if (file) {
-          const extractionResult = await pdfTextExtractor.extractTextFromPDF(file)
-          if (extractionResult.success) {
-            content = extractionResult.extractedText
-          }
-        }
-      } else {
-        // Handle other file types
-        content = await googleAIService.getDocumentContent(document.ipfsHash, document.fileName)
-      }
+      // Extract document content using the new AI service
+      const content = await aiDocumentService.extractDocumentContent(document)
 
       if (content && content.length > 100) {
         setDocumentContent(content)
