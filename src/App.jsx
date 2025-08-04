@@ -48,15 +48,22 @@ const App = () => {
     setCurrentPage('overview')
   }
 
+  // Check if we're on landing page to avoid wrapping it in dashboard layout
+  const isLandingPage = currentPage === 'landing'
+
   return (
     <ErrorBoundary>
       <ToastProvider>
         <IPFSProviderProvider>
           <DocumentProvider>
             <WalletProvider>
-              <DashboardLayout currentPage={currentPage} onPageChange={setCurrentPage}>
-                {renderPage()}
-              </DashboardLayout>
+              {isLandingPage ? (
+                <Landing onNavigateToDashboard={navigateToDashboard} />
+              ) : (
+                <DashboardLayout currentPage={currentPage} onPageChange={setCurrentPage}>
+                  {renderPage()}
+                </DashboardLayout>
+              )}
             </WalletProvider>
           </DocumentProvider>
         </IPFSProviderProvider>
