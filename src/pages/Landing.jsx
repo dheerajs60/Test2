@@ -254,13 +254,14 @@ const Landing = ({ onNavigateToDashboard }) => {
                 </div>
 
                 {/* Illustration Area with Complex Graphics */}
-                <div className="float-right w-32 h-20 mb-4 relative">
+                <div className="float-right w-28 h-18 mb-3 mr-2 relative">
                   <motion.div
                     className="w-full h-full rounded-lg flex items-center justify-center relative overflow-hidden"
                     style={{
                       background: index === 0 ? 'linear-gradient(135deg, #4f46e5, #7c3aed)' :
                                  index === 1 ? 'linear-gradient(135deg, #7c3aed, #a855f7)' :
-                                 index === 2 ? 'linear-gradient(135deg, #0891b2, #06b6d4)' : 'linear-gradient(135deg, #4f46e5, #6366f1)'
+                                 index === 2 ? 'linear-gradient(135deg, #0891b2, #06b6d4)' : 'linear-gradient(135deg, #4f46e5, #6366f1)',
+                      height: '72px'
                     }}
                     whileHover={{ scale: 1.02 }}
                   >
