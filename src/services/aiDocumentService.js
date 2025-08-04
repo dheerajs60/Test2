@@ -318,6 +318,169 @@ You can ask questions about:
     return urls
   }
 
+  // Enhanced PDF processing with advanced techniques for complex PDFs
+  async enhancedPDFProcessing(document) {
+    try {
+      console.log('🚀 Starting enhanced PDF processing for:', document.fileName)
+
+      // Multiple approaches for robust PDF processing
+      const approaches = [
+        () => this.processWithChunkedReading(document),
+        () => this.processWithAlternativeExtraction(document),
+        () => this.processWithFallbackGateways(document)
+      ]
+
+      for (let i = 0; i < approaches.length; i++) {
+        try {
+          console.log(`🔍 Trying approach ${i + 1}/${approaches.length}`)
+          const result = await approaches[i]()
+          if (result && result.length > 100) {
+            console.log(`✅ Enhanced processing successful with approach ${i + 1}:`, result.length, 'chars')
+            return result
+          }
+        } catch (approachError) {
+          console.warn(`⚠️ Approach ${i + 1} failed:`, approachError.message)
+        }
+      }
+
+      return null
+    } catch (error) {
+      console.error('❌ Enhanced PDF processing failed:', error)
+      return null
+    }
+  }
+
+  // Process PDF with chunked reading for large files
+  async processWithChunkedReading(document) {
+    const gateways = [
+      'https://ipfs.io/ipfs',
+      'https://gateway.pinata.cloud/ipfs',
+      'https://cloudflare-ipfs.com/ipfs'
+    ]
+
+    for (const gateway of gateways) {
+      try {
+        const url = `${gateway}/${document.ipfsHash}`
+        console.log('📥 Fetching with chunked reading:', url)
+
+        const response = await fetch(url, {
+          headers: { 'Range': 'bytes=0-2097152' } // First 2MB
+        })
+
+        if (response.ok) {
+          const arrayBuffer = await response.arrayBuffer()
+          if (arrayBuffer.byteLength > 1000) {
+            const file = new File([arrayBuffer], document.fileName, { type: 'application/pdf' })
+
+            // Use enhanced extraction with longer timeout
+            const result = await this.extractWithEnhancedTimeout(file)
+            if (result) return result
+          }
+        }
+      } catch (error) {
+        console.warn('Chunked reading failed:', error.message)
+      }
+    }
+    return null
+  }
+
+  // Alternative extraction method with different PDF.js configuration
+  async processWithAlternativeExtraction(document) {
+    try {
+      const urls = this.getEnhancedIPFSUrls(document.ipfsHash, document.fileName)
+
+      for (const url of urls) {
+        try {
+          const response = await fetch(url)
+          if (response.ok) {
+            const blob = await response.blob()
+            if (blob.size > 1000) {
+              const file = new File([blob], document.fileName, { type: 'application/pdf' })
+
+              // Try with different PDF.js settings
+              const result = await this.extractWithAlternativeSettings(file)
+              if (result) return result
+            }
+          }
+        } catch (error) {
+          continue
+        }
+      }
+    } catch (error) {
+      console.error('Alternative extraction failed:', error)
+    }
+    return null
+  }
+
+  // Process with fallback gateways and enhanced error handling
+  async processWithFallbackGateways(document) {
+    const additionalGateways = [
+      'https://dweb.link/ipfs',
+      'https://4everland.io/ipfs',
+      'https://hardbin.com/ipfs'
+    ]
+
+    for (const gateway of additionalGateways) {
+      try {
+        const url = `${gateway}/${document.ipfsHash}`
+        const response = await fetch(url, {
+          method: 'GET',
+          cache: 'no-cache',
+          headers: { 'Accept': 'application/pdf' }
+        })
+
+        if (response.ok) {
+          const blob = await response.blob()
+          if (blob.size > 1000) {
+            const file = new File([blob], document.fileName, { type: 'application/pdf' })
+            const result = await pdfTextExtractor.extractTextFromPDF(file)
+            if (result.success && result.extractedText.length > 100) {
+              return result.extractedText
+            }
+          }
+        }
+      } catch (error) {
+        continue
+      }
+    }
+    return null
+  }
+
+  // Enhanced extraction with longer timeout for complex PDFs
+  async extractWithEnhancedTimeout(file) {
+    return new Promise(async (resolve) => {
+      const timeout = setTimeout(() => resolve(null), 45000) // 45 second timeout
+
+      try {
+        const result = await pdfTextExtractor.extractTextFromPDF(file)
+        clearTimeout(timeout)
+        if (result.success && result.extractedText.length > 100) {
+          resolve(result.extractedText)
+        } else {
+          resolve(null)
+        }
+      } catch (error) {
+        clearTimeout(timeout)
+        resolve(null)
+      }
+    })
+  }
+
+  // Alternative PDF.js settings for difficult PDFs
+  async extractWithAlternativeSettings(file) {
+    try {
+      // This is a placeholder for alternative PDF extraction
+      // Could implement different PDF.js worker configurations here
+      const result = await pdfTextExtractor.extractTextFromPDF(file)
+      if (result.success && result.extractedText.length > 100) {
+        return result.extractedText
+      }
+    } catch (error) {
+      console.warn('Alternative settings extraction failed:', error.message)
+    }
+    return null
+  }
+
   // Extract content from other file formats
   async extractFromOtherFormats(document, fileExtension) {
     try {
