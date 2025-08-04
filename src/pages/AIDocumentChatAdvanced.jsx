@@ -22,8 +22,7 @@ import NeonButton from '../components/ui/NeonButton'
 import { useWallet } from '../contexts/WalletContext'
 import { useDocuments } from '../contexts/DocumentContext'
 import { useToast } from '../components/ui/Toast'
-import googleAIService from '../services/googleAIService'
-import pdfTextExtractor from '../services/pdfTextExtractor'
+import aiDocumentService from '../services/aiDocumentService'
 
 const AIDocumentChatAdvanced = () => {
   // Core chat state
