@@ -317,25 +317,25 @@ const Landing = ({ onNavigateToDashboard }) => {
       </section>
 
       {/* Footer */}
-      <footer className="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+      <footer className="py-12 px-4 sm:px-6 lg:px-8 border-t border-purple-500/20">
         <div className="max-w-6xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="flex flex-wrap justify-center items-center gap-6 mb-8"
+            className="flex flex-wrap justify-center items-center gap-4 mb-8"
           >
             <div className="flex items-center px-4 py-2 bg-green-500/20 border border-green-500/30 rounded-full">
-              <RocketLaunchIcon className="w-5 h-5 text-green-400 mr-2" />
-              <span className="text-green-400 font-medium">MVP Ready</span>
+              <RocketLaunchIcon className="w-4 h-4 text-green-400 mr-2" />
+              <span className="text-green-400 font-medium text-sm">🚀 MVP Ready</span>
             </div>
             <div className="flex items-center px-4 py-2 bg-blue-500/20 border border-blue-500/30 rounded-full">
-              <FolderIcon className="w-5 h-5 text-blue-400 mr-2" />
-              <span className="text-blue-400 font-medium">Local Storage</span>
+              <FolderIcon className="w-4 h-4 text-blue-400 mr-2" />
+              <span className="text-blue-400 font-medium text-sm">🗂 Local Storage</span>
             </div>
             <div className="flex items-center px-4 py-2 bg-purple-500/20 border border-purple-500/30 rounded-full">
-              <ShieldExclamationIcon className="w-5 h-5 text-purple-400 mr-2" />
-              <span className="text-purple-400 font-medium">Blockchain Ready</span>
+              <ShieldExclamationIcon className="w-4 h-4 text-purple-400 mr-2" />
+              <span className="text-purple-400 font-medium text-sm">🛡 Blockchain Ready</span>
             </div>
           </motion.div>
 
@@ -343,7 +343,7 @@ const Landing = ({ onNavigateToDashboard }) => {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ delay: 0.3, duration: 0.6 }}
-            className="text-center text-gray-400 text-lg"
+            className="text-center text-gray-400"
           >
             Experience the future of secure document management with Web3 technology
           </motion.p>
