@@ -174,7 +174,7 @@ const Landing = ({ onNavigateToDashboard }) => {
                   ))}
                 </div>
                 {/* Floating Icon with Specific Design */}
-                <div className="absolute -top-3 left-4">
+                <div className="absolute top-2 left-4">
                   <motion.div
                     className="w-10 h-10 rounded-lg flex items-center justify-center shadow-lg border border-white/20"
                     style={{
