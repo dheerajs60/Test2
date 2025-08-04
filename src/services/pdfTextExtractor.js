@@ -1,23 +1,9 @@
 import * as pdfjsLib from 'pdfjs-dist'
 
-// Import the worker directly for better reliability
-import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.js?url'
-
 let workerInitialized = false
 
 const initializeWorker = async () => {
   if (workerInitialized) return
-
-  try {
-    // Method 1: Try using the imported worker URL (most reliable in Vite)
-    console.log('🔧 Initializing PDF.js worker with imported URL...')
-    pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker
-    workerInitialized = true
-    console.log('✅ PDF.js worker initialized with imported URL:', pdfjsWorker)
-    return
-  } catch (error) {
-    console.warn('⚠️ Imported worker URL failed:', error.message)
-  }
 
   // Method 2: Fallback to CDN sources
   const workerSources = [
