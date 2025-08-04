@@ -582,7 +582,7 @@ You can ask questions about:
   // Build advanced prompt for better AI responses
   buildAdvancedPrompt(userMessage, documentContent, documentName, conversationHistory) {
     const contentLength = documentContent?.length || 0
-    const hasFullContent = contentLength > 500 && !documentContent.includes('❌') && !documentContent.includes('could not')
+    const hasFullContent = contentLength > 500 && !documentContent.includes('���') && !documentContent.includes('could not')
 
     return `You are an advanced AI document analyst specialized in comprehensive document analysis and question answering. You have access to the full content of a document and can provide detailed, accurate responses.
 
@@ -853,7 +853,8 @@ Key Points (return as numbered list):`
     let context = '\n\nConversation History:\n'
 
     for (const msg of recentHistory) {
-      context += `${msg.type === 'user' ? 'User' : 'Assistant'}: ${msg.content.substring(0, 500)}\n`
+      const messageText = msg.text || msg.content || 'No content'
+      context += `${msg.type === 'user' ? 'User' : 'Assistant'}: ${messageText.substring(0, 500)}\n`
     }
 
     return context
