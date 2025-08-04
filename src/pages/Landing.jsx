@@ -142,9 +142,37 @@ const Landing = ({ onNavigateToDashboard }) => {
                 key={index}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{
+                  y: -5,
+                  boxShadow: "0 20px 40px rgba(147, 51, 234, 0.3)"
+                }}
                 transition={{ delay: index * 0.1, duration: 0.6 }}
-                className="relative backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 hover:border-white/20 transition-all duration-300 group"
+                className="relative backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 hover:border-purple-500/30 transition-all duration-300 group overflow-hidden"
               >
+                {/* Floating Particles */}
+                <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                  {[...Array(3)].map((_, particleIndex) => (
+                    <motion.div
+                      key={particleIndex}
+                      className="absolute w-1 h-1 bg-purple-400 rounded-full opacity-30"
+                      animate={{
+                        x: [0, 100, 0],
+                        y: [0, -50, 0],
+                        opacity: [0, 1, 0]
+                      }}
+                      transition={{
+                        duration: 4 + particleIndex,
+                        repeat: Infinity,
+                        delay: particleIndex * 1.5,
+                        ease: "easeInOut"
+                      }}
+                      style={{
+                        left: `${20 + particleIndex * 30}%`,
+                        top: `${50 + particleIndex * 10}%`
+                      }}
+                    />
+                  ))}
+                </div>
                 {/* Animated Floating Icon */}
                 <div className="absolute -top-4 left-6">
                   <motion.div
@@ -398,7 +426,7 @@ const Landing = ({ onNavigateToDashboard }) => {
                       {category === 'Frontend' ? '💻' :
                        category === 'Backend' ? '⚙️' :
                        category === 'AI/NLP' ? '🧠' :
-                       category === 'Blockchain' ? '⛓️' : '���'}
+                       category === 'Blockchain' ? '⛓️' : '💾'}
                     </span>
                   </div>
                   <h4 className="text-lg font-bold text-white">{category}</h4>
