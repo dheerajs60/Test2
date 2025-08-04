@@ -23,6 +23,7 @@ import { useWallet } from '../contexts/WalletContext'
 import { useDocuments } from '../contexts/DocumentContext'
 import { useToast } from '../components/ui/Toast'
 import aiDocumentService from '../services/aiDocumentService'
+import pdfDiagnostics from '../utils/pdfDiagnostics'
 
 const AIDocumentChatAdvanced = () => {
   // Core chat state
