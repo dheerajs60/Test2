@@ -18,24 +18,25 @@ const initializeWorker = () => {
     workerInitialized = true
     console.log('✅ PDF.js worker initialized')
   } catch (error) {
-    console.warn('⚠�� PDF.js worker initialization failed:', error)
+    console.warn('⚠️ PDF.js worker initialization failed:', error)
   }
 }
 
 class PDFTextExtractor {
   constructor() {
-    this.isReady = false
+    this.isInitialized = false
+    this.extractionCache = new Map()
     this.initializePDFJS()
   }
 
   async initializePDFJS() {
     try {
-      // PDF.js is ready to use
-      this.isReady = true
+      initializeWorker()
+      this.isInitialized = true
       console.log('✅ PDF.js initialized successfully')
     } catch (error) {
       console.error('❌ Failed to initialize PDF.js:', error)
-      this.isReady = false
+      this.isInitialized = false
     }
   }
 
