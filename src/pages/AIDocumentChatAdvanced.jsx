@@ -696,12 +696,8 @@ I'll analyze your documents and provide intelligent responses just like ChatGPT!
                     value={inputMessage}
                     onChange={(e) => setInputMessage(e.target.value)}
                     onKeyDown={handleKeyPress}
-                    placeholder={
-                      selectedDocument 
-                        ? `Ask anything about "${selectedDocument.fileName}"...`
-                        : "Select a document to start chatting..."
-                    }
-                    disabled={!selectedDocument || isTyping || processingStatus !== 'completed'}
+                    placeholder="Ask me anything about your documents... (e.g., 'Summarize my documents', 'What is this about?')"
+                    disabled={isTyping}
                     rows={1}
                     className="w-full bg-white/10 border border-white/20 rounded-2xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-neon-green transition-all resize-none disabled:opacity-50"
                     style={{ minHeight: '50px', maxHeight: '150px' }}
