@@ -282,8 +282,9 @@ The document has been successfully uploaded and stored on IPFS and remains secur
       return {
         healthy: true,
         workerInitialized,
-        workerDisabled: pdfjsLib.GlobalWorkerOptions.workerSrc === '',
-        processingMode: 'main-thread-synchronous'
+        workerType: pdfjsLib.GlobalWorkerOptions.workerSrc?.startsWith('blob:') ? 'inline-blob' :
+                   pdfjsLib.GlobalWorkerOptions.workerSrc?.startsWith('data:') ? 'data-uri' : 'other',
+        processingMode: 'main-thread-with-fallback-worker'
       }
     } catch (error) {
       return {
