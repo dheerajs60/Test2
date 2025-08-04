@@ -781,6 +781,32 @@ const AIDocumentChatAdvanced = () => {
                         {documentContent.length.toLocaleString()} characters extracted
                       </p>
                     )}
+
+                    {/* PDF Diagnostics */}
+                    {selectedDocument?.fileName.toLowerCase().endsWith('.pdf') && (
+                      <div className="mt-3">
+                        <button
+                          onClick={async () => {
+                            console.log('🔍 Running PDF diagnostics...')
+                            const diagnostics = await pdfDiagnostics.diagnosePDFDocument(selectedDocument)
+                            console.log('📊 Diagnostics complete:', diagnostics)
+
+                            // Try quick fix if there are issues
+                            if (processingStatus === 'error' || !documentContent) {
+                              const fixResult = await pdfDiagnostics.attemptQuickFix(selectedDocument)
+                              if (fixResult.success) {
+                                setDocumentContent(fixResult.content)
+                                setProcessingStatus('completed')
+                                toast.success(`PDF processing fixed using ${fixResult.method}`)
+                              }
+                            }
+                          }}
+                          className="w-full px-3 py-2 text-xs bg-blue-500/20 hover:bg-blue-500/30 border border-blue-500/30 rounded-lg text-blue-400 transition-all"
+                        >
+                          🔧 Diagnose PDF Processing
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
               </motion.div>
