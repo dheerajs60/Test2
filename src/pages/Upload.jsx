@@ -173,21 +173,28 @@ const Upload = () => {
             setUploadProgress(prev => ({ ...prev, [fileObj.id]: 75 }))
 
             try {
+              // Provide visual feedback for PDF processing
+              setUploadProgress(prev => ({ ...prev, [fileObj.id]: 76 }))
+
               // Add timeout to prevent hanging
               const pdfProcessingPromise = pdfProcessingInterceptor.interceptPDFUpload(fileObj.file, ipfsResult.hash)
               const timeoutPromise = new Promise((_, reject) =>
-                setTimeout(() => reject(new Error('PDF processing timeout')), 30000) // 30 second timeout
+                setTimeout(() => reject(new Error('PDF processing timeout - skipping text extraction')), 30000) // 30 second timeout
               )
 
+              setUploadProgress(prev => ({ ...prev, [fileObj.id]: 77 }))
               const pdfProcessingResult = await Promise.race([pdfProcessingPromise, timeoutPromise])
 
               if (pdfProcessingResult && pdfProcessingResult.success) {
                 console.log('✅ PDF text extraction completed:', pdfProcessingResult.metadata.totalCharacters, 'characters')
+                setUploadProgress(prev => ({ ...prev, [fileObj.id]: 78 }))
               } else {
                 console.log('⚠️ PDF processing completed with limitations')
+                setUploadProgress(prev => ({ ...prev, [fileObj.id]: 78 }))
               }
             } catch (pdfError) {
               console.warn('⚠️ PDF processing failed or timed out, continuing with upload:', pdfError.message)
+              setUploadProgress(prev => ({ ...prev, [fileObj.id]: 78 }))
               // Continue with upload even if PDF processing fails
             }
           }
