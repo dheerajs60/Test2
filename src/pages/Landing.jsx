@@ -115,7 +115,7 @@ const Landing = ({ onNavigateToDashboard }) => {
             transition={{ delay: 0.8, duration: 0.6 }}
           >
             <NeonButton
-              onClick={() => navigate('/dashboard')}
+              onClick={onNavigateToDashboard}
               size="lg"
               className="text-xl px-12 py-4 shadow-2xl shadow-neon-green/30"
             >
