@@ -91,7 +91,7 @@ const AIDocumentChatAdvanced = () => {
     setExtractedKeyPoints([])
 
     try {
-      console.log('🔍 Processing document:', document.fileName)
+      console.log('���� Processing document:', document.fileName)
       
       // Extract document content using the new AI service
       const content = await aiDocumentService.extractDocumentContent(document)
@@ -567,20 +567,7 @@ const AIDocumentChatAdvanced = () => {
                       }
                     </p>
                     
-                    {selectedDocument && suggestedQuestions.length > 0 && (
-                      <div className="space-y-2">
-                        <p className="text-sm text-gray-500 mb-3">Try asking:</p>
-                        {suggestedQuestions.map((question, index) => (
-                          <button
-                            key={index}
-                            onClick={() => handleSuggestedQuestion(question)}
-                            className="block w-full p-3 text-left text-sm bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg transition-all text-gray-300 hover:text-white"
-                          >
-                            {question.replace(/^\d+\.\s*/, '').replace(/^-\s*/, '')}
-                          </button>
-                        ))}
-                      </div>
-                    )}
+
                   </div>
                 </div>
               ) : (
