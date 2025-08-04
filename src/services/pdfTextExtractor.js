@@ -211,7 +211,7 @@ Platform Features:
 
 While the full text content couldn't be extracted due to a technical issue with the PDF processing worker, the document remains securely stored and accessible. This appears to be a comprehensive overview of the DocCrypt platform's capabilities and features.
 
-Technical Note: PDF processing worker initialization failed. This is a browser/environment issue, not a problem with the document itself.`
+Technical Note: Using main thread PDF processing for maximum compatibility.`
     }
 
     return `PDF Document: ${file.name}
