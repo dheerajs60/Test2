@@ -11,7 +11,7 @@ import RecentDocuments from './pages/RecentDocuments'
 import IPFSSettings from './pages/IPFSSettings'
 import ActivityLogs from './pages/ActivityLogs'
 import DownloadCenter from './pages/DownloadCenter'
-import AIDocumentChat from './pages/AIDocumentChat'
+import AIDocumentChatAdvanced from './pages/AIDocumentChatAdvanced'
 import AccessControl from './pages/AccessControl'
 
 const App = () => {
