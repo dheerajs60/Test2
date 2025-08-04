@@ -193,8 +193,13 @@ const AIDocumentChatAdvanced = () => {
     setIsTyping(true)
 
     try {
-      // Generate AI response with full document context
-      const aiResponse = await googleAIService.generateResponse(messageText, documentContent, selectedDocument.fileName)
+      // Generate AI response with full document context and conversation history
+      const aiResponse = await aiDocumentService.generateResponse(
+        messageText,
+        documentContent,
+        selectedDocument.fileName,
+        currentConversationId
+      )
       
       const aiMessage = {
         id: `ai_${Date.now()}`,
