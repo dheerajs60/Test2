@@ -89,7 +89,6 @@ const AIDocumentChatAdvanced = () => {
     setDocumentContent('')
     setDocumentSummary('')
     setExtractedKeyPoints([])
-    setSuggestedQuestions([])
 
     try {
       console.log('🔍 Processing document:', document.fileName)
