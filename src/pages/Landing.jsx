@@ -13,8 +13,7 @@ import {
 } from '@heroicons/react/24/outline'
 import NeonButton from '../components/ui/NeonButton'
 
-const Landing = () => {
-  const navigate = useNavigate()
+const Landing = ({ onNavigateToDashboard }) => {
 
   const features = [
     {
