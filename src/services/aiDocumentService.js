@@ -43,8 +43,13 @@ class AIDocumentService {
         }
 
         if (!extractedContent) {
-          // Method 3: Try to fetch from IPFS and process
+          // Method 3: Try to fetch from IPFS and process with enhanced extraction
           extractedContent = await this.fetchAndProcessPDFFromIPFS(document)
+        }
+
+        if (!extractedContent) {
+          // Method 4: Enhanced IPFS fetching with multiple gateways and chunked processing
+          extractedContent = await this.enhancedPDFProcessing(document)
         }
 
         if (!extractedContent) {
