@@ -176,10 +176,10 @@ const Upload = () => {
               // Provide visual feedback for PDF processing
               setUploadProgress(prev => ({ ...prev, [fileObj.id]: 76 }))
 
-              // Add timeout to prevent hanging
+              // Add timeout to prevent hanging - much shorter timeout for problematic files
               const pdfProcessingPromise = pdfProcessingInterceptor.interceptPDFUpload(fileObj.file, ipfsResult.hash)
               const timeoutPromise = new Promise((_, reject) =>
-                setTimeout(() => reject(new Error('PDF processing timeout - skipping text extraction')), 30000) // 30 second timeout
+                setTimeout(() => reject(new Error('PDF processing timeout - file may be complex or corrupted')), 15000) // 15 second timeout
               )
 
               setUploadProgress(prev => ({ ...prev, [fileObj.id]: 77 }))
@@ -195,7 +195,20 @@ const Upload = () => {
             } catch (pdfError) {
               console.warn('⚠️ PDF processing failed or timed out, continuing with upload:', pdfError.message)
               setUploadProgress(prev => ({ ...prev, [fileObj.id]: 78 }))
-              // Continue with upload even if PDF processing fails
+
+              // Store a simple fallback for failed PDF processing
+              try {
+                const fallbackContent = {
+                  success: false,
+                  ipfsHash: ipfsResult.hash,
+                  fileName: fileObj.file.name,
+                  extractedText: `PDF Document: ${fileObj.file.name}\n\nProcessing Status: Skipped due to timeout\nFile Size: ${Math.floor(fileObj.file.size / 1024)}KB\n\nThis PDF file was uploaded successfully but text extraction was skipped to prevent delays. The document is securely stored and accessible.`,
+                  metadata: { error: 'Processing timeout', skipReason: 'Performance optimization' }
+                }
+                localStorage.setItem(`pdf_content_${ipfsResult.hash}`, JSON.stringify(fallbackContent))
+              } catch (fallbackError) {
+                console.warn('Could not store fallback content:', fallbackError.message)
+              }
             }
           }
 
@@ -292,7 +305,7 @@ const Upload = () => {
       case 'gif':
         return '🖼️'
       default:
-        return '📎'
+        return '��'
     }
   }
 
