@@ -135,25 +135,12 @@ class PDFTextExtractor {
 
         // Try to reinitialize with a different approach
         try {
-          console.log('🔄 Attempting PDF worker reinitialization...')
+          console.log('🔄 Attempting PDF.js reinitialization...')
           workerInitialized = false
-
-          // Try different worker initialization strategy
-          try {
-            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.54/build/pdf.worker.min.js'
-            workerInitialized = true
-            console.log('✅ Worker reinitialized with alternative CDN')
-          } catch (workerError) {
-            // Disable worker entirely and use synchronous processing
-            pdfjsLib.GlobalWorkerOptions.workerSrc = null
-            workerInitialized = true
-            console.log('⚠️ Using synchronous processing (no worker)')
-          }
-
           await this.initializePDFJS()
 
           if (this.isInitialized) {
-            console.log('✅ Worker reinitialized, retrying extraction...')
+            console.log('✅ PDF.js reinitialized, retrying extraction...')
             // Prevent infinite recursion by marking this as a retry
             if (!file._retryAttempted) {
               file._retryAttempted = true
@@ -161,7 +148,7 @@ class PDFTextExtractor {
             }
           }
         } catch (retryError) {
-          console.warn('⚠️ Worker reinitialization failed:', retryError.message)
+          console.warn('⚠️ PDF.js reinitialization failed:', retryError.message)
         }
       }
 
