@@ -140,20 +140,15 @@ const AIDocumentChatAdvanced = () => {
   const generateDocumentInsights = async (content, fileName) => {
     try {
       // Generate summary
-      const summaryPrompt = `Please provide a concise summary of this document in 2-3 sentences:\n\n${content.substring(0, 2000)}`
-      const summary = await googleAIService.generateResponse(summaryPrompt, content, fileName)
+      const summary = await aiDocumentService.generateDocumentSummary(content, fileName)
       setDocumentSummary(summary)
 
       // Extract key points
-      const keyPointsPrompt = `Extract 5-7 key points or main topics from this document. Return as a simple list:\n\n${content.substring(0, 2000)}`
-      const keyPointsResponse = await googleAIService.generateResponse(keyPointsPrompt, content, fileName)
-      const keyPoints = keyPointsResponse.split('\n').filter(point => point.trim().length > 10).slice(0, 7)
+      const keyPoints = await aiDocumentService.extractKeyPoints(content, fileName)
       setExtractedKeyPoints(keyPoints)
 
       // Generate suggested questions
-      const questionsPrompt = `Based on this document, suggest 4 thoughtful questions that someone might want to ask about it:\n\n${content.substring(0, 1500)}`
-      const questionsResponse = await googleAIService.generateResponse(questionsPrompt, content, fileName)
-      const questions = questionsResponse.split('\n').filter(q => q.trim().length > 10 && q.includes('?')).slice(0, 4)
+      const questions = await aiDocumentService.generateSuggestedQuestions(content, fileName)
       setSuggestedQuestions(questions)
 
     } catch (error) {
