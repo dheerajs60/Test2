@@ -145,11 +145,75 @@ const Landing = ({ onNavigateToDashboard }) => {
                 transition={{ delay: index * 0.1, duration: 0.6 }}
                 className="relative backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 hover:border-white/20 transition-all duration-300 group"
               >
-                {/* Floating Icon */}
+                {/* Animated Floating Icon */}
                 <div className="absolute -top-4 left-6">
-                  <div className={`w-12 h-12 bg-gradient-to-br ${feature.iconBg} rounded-xl flex items-center justify-center shadow-lg`}>
-                    <feature.icon className="w-6 h-6 text-white" />
-                  </div>
+                  <motion.div
+                    className={`w-12 h-12 bg-gradient-to-br ${feature.iconBg} rounded-xl flex items-center justify-center shadow-lg`}
+                    whileHover={{ scale: 1.1, rotate: 5 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    {/* Custom animated icons for each feature */}
+                    {index === 0 && (
+                      <motion.div
+                        animate={{
+                          rotate: [0, 360],
+                          scale: [1, 1.2, 1]
+                        }}
+                        transition={{
+                          duration: 4,
+                          repeat: Infinity,
+                          ease: "easeInOut"
+                        }}
+                      >
+                        <SparklesIcon className="w-6 h-6 text-white" />
+                      </motion.div>
+                    )}
+                    {index === 1 && (
+                      <motion.div
+                        animate={{
+                          scale: [1, 1.1, 1],
+                          opacity: [0.8, 1, 0.8]
+                        }}
+                        transition={{
+                          duration: 2,
+                          repeat: Infinity,
+                          ease: "easeInOut"
+                        }}
+                      >
+                        <ShieldCheckIcon className="w-6 h-6 text-white" />
+                      </motion.div>
+                    )}
+                    {index === 2 && (
+                      <motion.div
+                        animate={{
+                          y: [0, -4, 0],
+                          rotate: [0, 10, -10, 0]
+                        }}
+                        transition={{
+                          duration: 3,
+                          repeat: Infinity,
+                          ease: "easeInOut"
+                        }}
+                      >
+                        <CloudArrowUpIcon className="w-6 h-6 text-white" />
+                      </motion.div>
+                    )}
+                    {index === 3 && (
+                      <motion.div
+                        animate={{
+                          scale: [1, 0.9, 1.1, 1],
+                          rotate: [0, -5, 5, 0]
+                        }}
+                        transition={{
+                          duration: 2.5,
+                          repeat: Infinity,
+                          ease: "easeInOut"
+                        }}
+                      >
+                        <ChartBarIcon className="w-6 h-6 text-white" />
+                      </motion.div>
+                    )}
+                  </motion.div>
                 </div>
 
                 {/* Illustration Area */}
