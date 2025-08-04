@@ -148,9 +148,7 @@ const AIDocumentChatAdvanced = () => {
       const keyPoints = await aiDocumentService.extractKeyPoints(content, fileName)
       setExtractedKeyPoints(keyPoints)
 
-      // Generate suggested questions
-      const questions = await aiDocumentService.generateSuggestedQuestions(content, fileName)
-      setSuggestedQuestions(questions)
+      // Suggested questions removed per user request
 
     } catch (error) {
       console.error('Error generating insights:', error)
