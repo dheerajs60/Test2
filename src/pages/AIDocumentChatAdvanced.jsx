@@ -161,17 +161,9 @@ const AIDocumentChatAdvanced = () => {
     return null
   }
 
-  // Send message to AI
+  // Send message to AI (ChatGPT-style)
   const sendMessage = async () => {
     if (!inputMessage.trim() || isTyping) return
-    if (!selectedDocument) {
-      toast.warning('Please select a document first')
-      return
-    }
-    if (!documentContent) {
-      toast.warning('Document is still being processed')
-      return
-    }
 
     const userMessage = {
       id: `user_${Date.now()}`,
@@ -186,18 +178,27 @@ const AIDocumentChatAdvanced = () => {
     setIsTyping(true)
 
     try {
-      // Generate AI response with full document context and conversation history
-      const aiResponse = await aiDocumentService.generateResponse(
+      // Get all available documents
+      const availableDocuments = documents.filter(doc => doc.status === 'completed')
+
+      // Use ChatGPT-style conversation with auto-document discovery
+      const result = await aiDocumentService.chatWithDocuments(
         messageText,
-        documentContent,
-        selectedDocument.fileName,
-        currentConversationId
+        messages, // Conversation history
+        availableDocuments
       )
-      
+
+      let responseText = result.response
+
+      // Add source information if documents were used
+      if (result.hasDocuments && result.sources) {
+        responseText += `\n\n📚 *Sources: ${result.sources}*`
+      }
+
       const aiMessage = {
         id: `ai_${Date.now()}`,
         type: 'ai',
-        text: aiResponse,
+        text: responseText,
         timestamp: new Date().toLocaleTimeString(),
         document: selectedDocument.fileName
       }
