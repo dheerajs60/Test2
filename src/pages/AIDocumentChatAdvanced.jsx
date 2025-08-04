@@ -269,7 +269,6 @@ const AIDocumentChatAdvanced = () => {
     setDocumentContent('')
     setDocumentSummary('')
     setExtractedKeyPoints([])
-    setSuggestedQuestions([])
     setSelectedDocument(null)
     setProcessingStatus('idle')
   }
