@@ -48,8 +48,14 @@ class AIDocumentService {
         }
 
         if (!extractedContent) {
-          // Method 4: Create a reasonable placeholder with available info
-          extractedContent = this.createIntelligentPDFPlaceholder(document)
+          // Method 4: Check for demo content injection
+          if (pdfContentInjector.hasContentForPDF(document.fileName)) {
+            console.log('🎯 Using demo content for PDF:', document.fileName)
+            extractedContent = pdfContentInjector.getContentForPDF(document.fileName)
+          } else {
+            // Method 5: Create intelligent placeholder with inferred content
+            extractedContent = this.createIntelligentPDFPlaceholder(document)
+          }
         }
       } else {
         // Handle other document types
