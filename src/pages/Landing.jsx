@@ -59,10 +59,10 @@ const Landing = ({ onNavigateToDashboard }) => {
   }
 
   const team = [
-    { initials: "AM", role: "Full Stack Developer", github: "alexsmith" },
-    { initials: "SJ", role: "Blockchain Developer", github: "sarajones" },
-    { initials: "MK", role: "AI/ML Engineer", github: "mikekelly" },
-    { initials: "LW", role: "Frontend Developer", github: "lisawang" }
+    { initials: "AV", role: "Front & Blockchain Developer", github: "avatar" },
+    { initials: "DY", role: "Backend Developer", github: "dyang" },
+    { initials: "DI", role: "Frontend Developer", github: "dinesh" },
+    { initials: "BH", role: "AI/ML & Blockchain Developer", github: "bhargav" }
   ]
 
   return (
