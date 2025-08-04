@@ -733,25 +733,7 @@ Key Points (return as numbered list):`
     }
   }
 
-  // Generate suggested questions
-  async generateSuggestedQuestions(documentContent, documentName) {
-    try {
-      const questionsPrompt = `Based on this document, suggest 5 insightful questions that someone might want to ask about it. Make them specific and thought-provoking:
-
-Document: ${documentName}
-Content: ${documentContent.substring(0, 2000)}...
-
-Suggested Questions (return as numbered list):`
-
-      const response = await this.callGeminiAPI(questionsPrompt)
-      return response.split('\n')
-        .filter(q => q.trim().length > 10 && q.includes('?'))
-        .slice(0, 5)
-    } catch (error) {
-      console.error('Error generating questions:', error)
-      return []
-    }
-  }
+  // Suggested questions functionality removed per user request
 
   // Create intelligent PDF placeholder with inferred content
   createIntelligentPDFPlaceholder(document) {
