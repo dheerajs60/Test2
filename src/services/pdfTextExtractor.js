@@ -248,21 +248,23 @@ Extraction Status: Failed
 Technical Error: ${error.message}
 
 Diagnostic Information:
-- PDF.js Status: ${workerInitialized ? 'Initialized (Main Thread)' : 'Failed to Initialize'}
+- PDF.js Status: ${workerInitialized ? 'Initialized with Fallback Worker' : 'Failed to Initialize'}
 - Browser Environment: ${navigator.userAgent.includes('Chrome') ? 'Chrome-based' : 'Other'}
-- Processing Method: Synchronous PDF.js extraction
+- Processing Method: Client-side PDF.js with inline worker
 
 This PDF file could not be processed for text extraction. Common causes include:
 - Password protection or encryption
 - Scanned images without OCR text layer
 - Complex formatting or non-standard fonts
 - Corrupted or non-standard PDF structure
+- Large file size causing processing timeout
 
 Solutions to try:
-1. Refresh the page and try again
-2. Convert the PDF to a text format if possible
-3. Use OCR software for scanned documents
-4. Try with a different, simpler PDF file
+1. Check if the PDF opens normally in a PDF viewer
+2. Try removing password protection if applicable
+3. Convert the PDF to a text format if possible
+4. Use OCR software for scanned documents
+5. Try splitting large PDFs into smaller sections
 
 The document has been successfully uploaded and stored on IPFS and remains securely accessible through the SecureX platform.`
   }
