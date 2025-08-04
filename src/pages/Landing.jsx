@@ -344,10 +344,36 @@ const Landing = ({ onNavigateToDashboard }) => {
                   </p>
 
                   {/* Try This Feature Button */}
-                  <button className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-purple-500 to-blue-500 rounded-lg text-white text-sm font-medium hover:from-purple-600 hover:to-blue-600 transition-all duration-300">
-                    {feature.buttonText}
-                    <ArrowRightIcon className="w-4 h-4 ml-2" />
-                  </button>
+                  <motion.button
+                    className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-purple-500 to-blue-500 rounded-lg text-white text-sm font-medium transition-all duration-300 relative overflow-hidden"
+                    whileHover={{
+                      scale: 1.05,
+                      boxShadow: "0 0 20px rgba(147, 51, 234, 0.6)"
+                    }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    {/* Animated background shine effect */}
+                    <motion.div
+                      className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                      animate={{
+                        x: ["-100%", "100%"]
+                      }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        repeatDelay: 3,
+                        ease: "easeInOut"
+                      }}
+                    />
+                    <span className="relative z-10">{feature.buttonText}</span>
+                    <motion.div
+                      animate={{ x: [0, 3, 0] }}
+                      transition={{ duration: 1.5, repeat: Infinity }}
+                      className="relative z-10"
+                    >
+                      <ArrowRightIcon className="w-4 h-4 ml-2" />
+                    </motion.div>
+                  </motion.button>
                 </div>
               </motion.div>
             ))}
