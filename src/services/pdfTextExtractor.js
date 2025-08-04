@@ -5,62 +5,27 @@ let workerInitialized = false
 const initializeWorker = async () => {
   if (workerInitialized) return
 
-  // Method 2: Fallback to CDN sources
-  const workerSources = [
-    // Use exact version that matches our package
-    `https://unpkg.com/pdfjs-dist@5.4.54/build/pdf.worker.min.js`,
-    `https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.54/build/pdf.worker.min.js`,
-    `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/5.4.54/pdf.worker.min.js`,
-    // Fallback to more stable versions
-    `https://unpkg.com/pdfjs-dist@4.4.168/build/pdf.worker.min.js`,
-    `https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.worker.min.js`
-  ]
+  try {
+    // Set worker source to a reliable CDN that works with import restrictions
+    const workerSrc = 'https://unpkg.com/pdfjs-dist@5.4.54/build/pdf.worker.min.js'
+    console.log('🔧 Initializing PDF.js worker with CDN source:', workerSrc)
 
-  for (let i = 0; i < workerSources.length; i++) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = workerSrc
+    workerInitialized = true
+    console.log('✅ PDF.js worker initialized successfully')
+  } catch (error) {
+    console.warn('⚠️ Worker initialization failed, trying fallback...', error.message)
+
     try {
-      const workerSrc = workerSources[i]
-      console.log(`🔧 Trying CDN worker source ${i + 1}/${workerSources.length}:`, workerSrc)
-
-      // Test if worker source is accessible
-      const response = await fetch(workerSrc, {
-        method: 'HEAD',
-        mode: 'cors',
-        cache: 'no-cache'
-      })
-
-      if (response.ok) {
-        pdfjsLib.GlobalWorkerOptions.workerSrc = workerSrc
-        workerInitialized = true
-        console.log('✅ PDF.js worker initialized with CDN source:', workerSrc)
-        return
-      } else {
-        console.warn(`⚠️ CDN source ${i + 1} returned:`, response.status)
-      }
-    } catch (error) {
-      console.warn(`⚠️ CDN source ${i + 1} failed:`, error.message)
+      // Fallback: disable worker and use main thread
+      pdfjsLib.GlobalWorkerOptions.workerSrc = null
+      workerInitialized = true
+      console.log('⚠️ Worker disabled, using main thread processing')
+    } catch (fallbackError) {
+      console.error('❌ All worker initialization methods failed:', fallbackError.message)
+      throw fallbackError
     }
   }
-
-  // Method 3: Try creating a data URL worker (fallback for special cases)
-  try {
-    console.log('🔧 Attempting to create inline worker...')
-    const workerCode = `
-      importScripts('https://unpkg.com/pdfjs-dist@5.4.54/build/pdf.worker.min.js');
-    `
-    const blob = new Blob([workerCode], { type: 'application/javascript' })
-    const workerUrl = URL.createObjectURL(blob)
-    pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl
-    workerInitialized = true
-    console.log('✅ PDF.js worker initialized with inline worker')
-    return
-  } catch (error) {
-    console.warn('⚠️ Inline worker creation failed:', error.message)
-  }
-
-  // Method 4: If all else fails, disable worker (synchronous processing)
-  console.warn('⚠️ All worker initialization methods failed, disabling worker')
-  pdfjsLib.GlobalWorkerOptions.workerSrc = ''
-  workerInitialized = true
 }
 
 class PDFTextExtractor {
